@@ -531,8 +531,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     h1: 'Creative Graphic Design Services in India',
     subtitle:
       'Cohesive brand visuals, marketing posters, and social media creatives crafted to make your business memorable across digital and print channels.',
-    status: 'COMING SOON',
-    badgeText: 'COMING SOON · EARLY ENQUIRIES OPEN',
+    status: 'AVAILABLE NOW',
+    badgeText: 'AVAILABLE NOW',
     overview: [
       'Strong visual communication sets memorable brands apart from the noise. Every color choice, typographic pairing, and layout grid shapes how customers feel about your business.',
       'DevStudioCreations is expanding our creative studio division to offer dedicated graphic design services across India—covering brand identity systems, promotional posters, social media creative kits, and digital marketing graphics that align seamlessly with your website.',
@@ -619,8 +619,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     h1: 'Custom Logo Design & Brand Identity Services in India',
     subtitle:
       'Distinctive, scalable logos and visual marks designed to anchor your brand across websites, mobile icons, packaging, and signage.',
-    status: 'COMING SOON',
-    badgeText: 'COMING SOON · EARLY ENQUIRIES OPEN',
+    status: 'AVAILABLE NOW',
+    badgeText: 'AVAILABLE NOW',
     overview: [
       'A great logo is simple enough to be recognized at a glance, versatile enough to work as a tiny browser favicon or a large storefront sign, and distinctive enough to represent your company for years.',
       'As part of DevStudioCreations’ upcoming Graphic Design & Branding suite, our custom logo design service focuses on original concept development, clean vector geometry, and practical brand identity guidelines for Indian startups and businesses.',
@@ -707,8 +707,8 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     h1: 'Professional Video Editing Services in India',
     subtitle:
       'High-retention video editing, color grading, and motion graphics crafted for brand promos, YouTube creators, and social media Reels across India.',
-    status: 'COMING SOON',
-    badgeText: 'COMING SOON · EARLY ENQUIRIES OPEN',
+    status: 'AVAILABLE NOW',
+    badgeText: 'AVAILABLE NOW',
     overview: [
       'Video is the most powerful medium for capturing attention and explaining complex stories in seconds. Great editing transforms raw footage into a cohesive narrative through pacing, sound design, color grading, and motion graphics.',
       'DevStudioCreations is preparing to launch our dedicated Video Editing studio line for brands, creators, and businesses across India—supporting promotional brand videos, YouTube storytelling, and high-impact short-form Reels.',

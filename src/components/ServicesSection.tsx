@@ -59,7 +59,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
       slug: '/video-editing',
       number: '02',
       title: 'Video Editing',
-      status: 'COMING SOON',
+      status: 'AVAILABLE NOW',
       description: 'Engaging visual stories that capture attention and communicate your brand.',
       tags: ['Reels', 'YouTube Videos', 'Promotional Videos', 'Motion Graphics'],
       image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=800&auto=format&fit=crop',
@@ -73,7 +73,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
       slug: '/graphic-design',
       number: '03',
       title: 'Graphic Design',
-      status: 'COMING SOON',
+      status: 'AVAILABLE NOW',
       description: 'Creative designs that make your brand memorable and recognizable.',
       tags: ['Logo Design', 'Branding', 'Posters', 'Social Media Posters'],
       image: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=800&auto=format&fit=crop',
@@ -87,7 +87,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
       slug: '/website-development',
       number: '04',
       title: 'Custom Web Applications',
-      status: 'COMING SOON',
+      status: 'AVAILABLE NOW',
       description: 'Smart digital tools that simplify workflows and solve business challenges.',
       tags: ['Dashboards', 'Admin Panels', 'Management Systems', 'Custom Tools'],
       image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop',
@@ -200,7 +200,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                 </div>
               </div>
 
-              {/* Card Footer tags without the inner button */}
+              {/* Card Footer */}
               <div className="mt-3">
                 <div className="pt-2 flex items-center justify-between">
                   <p className="text-xs text-neutral-500 font-mono tracking-tight">
@@ -213,7 +213,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
               </div>
             </div>
 
-            {/* Text description with the main CTA */}
+            {/* Text description */}
             <div className="md:pl-4">
               <span
                 className="text-xs font-mono uppercase tracking-widest font-bold text-emerald-600"
@@ -226,26 +226,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
               <p className="mt-3 text-sm text-neutral-600 leading-relaxed font-normal">
                 Engineered for lightning speeds, mobile responsiveness, and search engine visibility across India. Every website is custom-crafted to scale alongside your business ambition.
               </p>
-              <div className="mt-5 flex items-center gap-4">
-                <button
-                  onClick={scrollToContact}
-                  className="px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-2"
-                  style={{
-                    backgroundColor: '#FF7900',
-                    boxShadow: '0 4px 14px rgba(255, 121, 0, 0.3)',
-                  }}
-                >
-                  <span>Let's Start Your Project</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono text-neutral-500">
-                  Accepting Q1 Projects
-                </span>
-              </div>
             </div>
           </div>
 
-          {/* Row 2: Video Editing & Graphic Design (COMING SOON) */}
+          {/* Row 2: Video Editing & Graphic Design */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Video Editing */}
             <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
@@ -291,8 +275,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <p className="text-xs text-neutral-500 font-mono tracking-tight">
                     {videoService.tags.join(' · ')}
                   </p>
-                  <span className="text-[11px] font-mono text-neutral-400 italic">
-                    Opening Soon
+                  <span className="text-[11px] font-mono font-semibold text-emerald-600">
+                    Active Service
                   </span>
                 </div>
               </div>
@@ -342,15 +326,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <p className="text-xs text-neutral-500 font-mono tracking-tight">
                     {graphicService.tags.join(' · ')}
                   </p>
-                  <span className="text-[11px] font-mono text-neutral-400 italic">
-                    Opening Soon
+                  <span className="text-[11px] font-mono font-semibold text-emerald-600">
+                    Active Service
                   </span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Row 3: Custom Web Applications (COMING SOON) */}
+          {/* Row 3: Custom Web Applications */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
             {/* Text description */}
             <div className="order-2 md:order-1 md:pr-4">
@@ -358,7 +342,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                 className="text-xs font-mono uppercase tracking-widest font-bold"
                 style={{ color: '#FF7900' }}
               >
-                UPCOMING SERVICE
+                AVAILABLE NOW
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111111] leading-snug mt-1">
                 {customAppService.description}
@@ -369,7 +353,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
               <div className="mt-4 flex items-center gap-3">
                 {renderBadge(customAppService.status)}
                 <span className="text-xs font-mono text-neutral-500">
-                  Currently in internal private alpha
+                  Ready to take on projects
                 </span>
               </div>
             </div>
@@ -416,13 +400,23 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <p className="text-xs text-neutral-500 font-mono tracking-tight">
                     {customAppService.tags.join(' · ')}
                   </p>
-                  <span className="text-[11px] font-mono text-neutral-400 italic">
-                    Opening Soon
+                  <span className="text-[11px] font-mono font-semibold text-emerald-600">
+                    Active Service
                   </span>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+        <div className="mt-10 flex justify-center">
+          <button
+            onClick={scrollToContact}
+            className="px-7 py-3 rounded-full text-sm font-bold text-white transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-2"
+            style={{ backgroundColor: '#FF7900', boxShadow: '0 4px 14px rgba(255, 121, 0, 0.3)' }}
+          >
+            <span>Let's Start Your Project</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>
