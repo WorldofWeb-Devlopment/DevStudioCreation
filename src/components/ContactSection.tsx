@@ -8,8 +8,6 @@ const WhatsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   </svg>
 );
 
-const TARGET_EMAIL = 'aravindbusiness7@gmail.com';
-
 interface ContactSectionProps {
   onNavigate?: (path: string) => void;
 }
@@ -52,26 +50,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
 
     setError('');
     setStatus('submitting');
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
 
     try {
-      await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          mobile: mobile.trim() || 'Not provided',
-          message: idea.trim(),
-          _subject: `New DevStudioCreations Enquiry from ${name.trim()}`,
-          _replyto: email.trim(),
-          _template: 'table',
+        name: name.trim(),
+        email: email.trim(),
+        mobile: mobile.trim() || 'Not provided',
+        message: idea.trim(),
         }),
+        signal: controller.signal,
       });
 
-      // Clear fields and transition to submitted state
+      const result: { success?: boolean | string; message?: string } = await response.json().catch(() => ({}));
+
+      // Only clear the form after the server confirms that Resend accepted it.
+      if (!response.ok || String(result.success) !== 'true') {
+        throw new Error(result.message || 'Your enquiry could not be sent. Please try again.');
+      }
+
       trackEnquirySubmission();
       setName('');
       setEmail('');
@@ -80,13 +84,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
       setStatus('submitted');
     } catch (err) {
       console.error('Contact form submission error:', err);
-      // Still show submitted confirmation and clear fields
-      trackEnquirySubmission();
-      setName('');
-      setEmail('');
-      setMobile('');
-      setIdea('');
-      setStatus('submitted');
+      setStatus('idle');
+      setError(
+        err instanceof Error && err.name === 'AbortError'
+          ? 'The enquiry service is taking too long. Please try again in a moment.'
+          : err instanceof Error && err.message
+          ? err.message
+          : 'We could not send your enquiry. Please check your connection and try again.'
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
     }
   };
 
@@ -123,10 +130,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
             </label>
             <input
               id="name-input"
+              name="name"
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="Name"
+              autoComplete="name"
+              required
               disabled={status === 'submitting' || status === 'submitted'}
               className="w-full px-5 py-3.5 rounded-xl bg-white border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:border-neutral-700 transition-colors text-sm disabled:opacity-60"
             />
@@ -138,10 +148,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
             </label>
             <input
               id="email-input"
+              name="email"
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="Email"
+              autoComplete="email"
+              required
               disabled={status === 'submitting' || status === 'submitted'}
               className="w-full px-5 py-3.5 rounded-xl bg-white border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:border-neutral-700 transition-colors text-sm disabled:opacity-60"
             />
@@ -153,10 +166,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
             </label>
             <input
               id="mobile-input"
+              name="mobile"
               type="tel"
               value={mobile}
               onChange={e => setMobile(e.target.value)}
               placeholder="Mobile No"
+              autoComplete="tel"
               disabled={status === 'submitting' || status === 'submitted'}
               className="w-full px-5 py-3.5 rounded-xl bg-white border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:border-neutral-700 transition-colors text-sm disabled:opacity-60"
             />
@@ -168,10 +183,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
             </label>
             <textarea
               id="idea-input"
+              name="message"
               rows={5}
               value={idea}
               onChange={e => setIdea(e.target.value)}
               placeholder="Describe Your Project Idea"
+              required
               disabled={status === 'submitting' || status === 'submitted'}
               className="w-full px-5 py-3.5 rounded-xl bg-white border border-neutral-300 text-neutral-800 placeholder-neutral-400 focus:outline-none focus:border-neutral-700 transition-colors text-sm resize-none disabled:opacity-60"
             />
