@@ -595,7 +595,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       {
         question: 'Is the Graphic Design service currently open for standalone bookings?',
         answer:
-          'Our standalone Graphic Design division is currently marked as Coming Soon as we finalize our production pipeline, but we welcome early enquiries and bundled requests alongside website development projects.',
+          'Yes. You can book graphic design separately. Send the format, dimensions, brand assets and deadline for a quote.',
       },
       {
         question: 'Can you design graphics that match the new website you build for us?',
@@ -623,7 +623,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     badgeText: 'AVAILABLE NOW',
     overview: [
       'A great logo is simple enough to be recognized at a glance, versatile enough to work as a tiny browser favicon or a large storefront sign, and distinctive enough to represent your company for years.',
-      'As part of DevStudioCreations’ upcoming Graphic Design & Branding suite, our custom logo design service focuses on original concept development, clean vector geometry, and practical brand identity guidelines for Indian startups and businesses.',
+      'Our custom logo design service focuses on original concept development, clean vector geometry, and practical brand identity guidelines for Indian startups and businesses.',
     ],
     benefits: [
       {
@@ -681,9 +681,9 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     faqs: [
       {
-        question: 'When will standalone Logo Design packages launch?',
+        question: 'Can I request a logo without a website?',
         answer:
-          'Standalone Logo Design packages are launching soon alongside our Graphic Design division. You can submit an enquiry today if you are planning an upcoming brand + website launch.',
+          'Yes. Share your business name, audience and where the logo will appear, such as signage, packaging or a website.',
       },
       {
         question: 'Will I receive scalable SVG files for my website?',
@@ -701,17 +701,17 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'video-editing': {
     slug: 'video-editing',
     title: 'Video Editing Services',
-    seoTitle: 'Video Editing Services in India | Reels, YouTube & Promos | DevStudioCreations',
+    seoTitle: 'Video Editing in Dindigul | Reels & YouTube | DevStudioCreations',
     metaDescription:
-      'Professional video editing services in India by DevStudioCreations. Engaging Reels, YouTube videos, promotional brand edits, color grading, and motion graphics.',
-    h1: 'Professional Video Editing Services in India',
+      'DevStudioCreations edits Reels, YouTube videos and brand promos in Dindigul, Tamil Nadu. Send footage remotely from anywhere in India for a quote.',
+    h1: 'Video Editing in Dindigul and Across India',
     subtitle:
       'High-retention video editing, color grading, and motion graphics crafted for brand promos, YouTube creators, and social media Reels across India.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW',
     overview: [
       'Video is the most powerful medium for capturing attention and explaining complex stories in seconds. Great editing transforms raw footage into a cohesive narrative through pacing, sound design, color grading, and motion graphics.',
-      'DevStudioCreations is preparing to launch our dedicated Video Editing studio line for brands, creators, and businesses across India—supporting promotional brand videos, YouTube storytelling, and high-impact short-form Reels.',
+      'Based in Dindigul, Tamil Nadu, DevStudioCreations edits Instagram Reels, YouTube videos and promotional films for businesses across India. You can send footage remotely and specify the language, target platform and preferred style.',
     ],
     benefits: [
       {
@@ -769,12 +769,16 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     faqs: [
       {
-        question: 'When will Video Editing services be available?',
+        question: 'Can I book video editing in Dindigul?',
         answer:
-          'Our Video Editing division is currently marked as Coming Soon while we complete studio setup. Feel free to send an enquiry through our contact form to register early interest.',
+          'Yes. Send a sample of your footage, the total raw duration, desired final length and deadline. We use those details to confirm the scope and quote.',
       },
       {
-        question: 'What types of videos will you edit?',
+        question: 'How much does it cost to edit a Reel?',
+        answer: 'The quote depends on the amount of raw footage, captions, motion graphics and number of versions. For a series, include the number of Reels per month and a reference edit.',
+      },
+      {
+        question: 'What types of videos do you edit?',
         answer:
           'We focus on brand promotional videos, product showcases, YouTube content, and short-form social Reels with custom motion graphics.',
       },
@@ -785,6 +789,37 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       'landing-page-development',
       'portfolio-website-development',
     ],
+  },
+  'custom-app-development': {
+    slug: 'custom-app-development',
+    title: 'Custom Web Applications',
+    seoTitle: 'Custom Web App Development in Dindigul | DevStudioCreations',
+    metaDescription: 'Plan a custom dashboard, admin panel or management system with DevStudioCreations in Dindigul, Tamil Nadu. Tell us which workflow your team needs to improve.',
+    h1: 'Custom Web App Development in Dindigul',
+    subtitle: 'Dashboards, admin panels and management tools for teams across India.',
+    status: 'AVAILABLE NOW',
+    badgeText: 'AVAILABLE NOW',
+    overview: [
+      'If your team copies the same enquiry between spreadsheets, a web app can keep the details, owner and next action in one place.',
+      'For example, a sales dashboard can show which enquiries need a follow-up today. Staff can update their own leads while a manager reviews the whole queue.',
+    ],
+    benefits: [
+      { title: 'Shared records', description: 'Keep updates and notes with the record they belong to.' },
+      { title: 'Role-based access', description: 'Define what staff and managers can view or change.' },
+      { title: 'Useful reports', description: 'Filter by date, status or owner to find overdue work.' },
+    ],
+    workflow: [
+      { step: '01', title: 'Map the process', description: 'Walk through one task using sample data.' },
+      { step: '02', title: 'Review the screens', description: 'Check fields, permissions and reports before development.' },
+      { step: '03', title: 'Build and test', description: 'Test the agreed workflow with each user role.' },
+      { step: '04', title: 'Launch', description: 'Deploy the approved version and explain how to use it.' },
+    ],
+    deliverables: ['Agreed web application screens', 'Data entry and reporting tools scoped to your project', 'User handover guidance'],
+    faqs: [
+      { question: 'Do I need a website or a web app?', answer: 'A website can explain your services and collect enquiries. A web app helps your team sign in, assign those enquiries, track progress and run reports.' },
+      { question: 'What should I send for a quote?', answer: 'Describe one workflow, who uses it and which reports or integrations you need. A sample spreadsheet with fictional data is useful. Leave out passwords and private customer details.' },
+    ],
+    relatedSlugs: ['website-development', 'business-website-development', 'website-redesign'],
   },
 };
 
