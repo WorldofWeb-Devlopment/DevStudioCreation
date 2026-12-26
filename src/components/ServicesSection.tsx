@@ -32,7 +32,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
   };
 
   const handleServiceLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (onNavigate) {
+    if (onNavigate && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
       e.preventDefault();
       onNavigate(path);
     }
@@ -84,7 +84,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
     },
     {
       id: 'custom-web-apps',
-      slug: '/website-development',
+      slug: '/custom-app-development',
       number: '04',
       title: 'Custom Web Applications',
       status: 'AVAILABLE NOW',
@@ -145,7 +145,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
             Your Vision.<span style={{ color: '#FF7900' }}>Our Creativity</span>
           </h2>
           <p className="mt-3 text-xs sm:text-sm md:text-base text-neutral-600 max-w-xl mx-auto">
-            From Websites And Branding To Videos And Digital Experiences, We Help Businesses Across India Bring Their Ideas To Life.
+            DevStudioCreations is based in Dindigul, Tamil Nadu. We edit videos, design graphics and build websites and custom web apps for businesses across India.
           </p>
         </div>
 
@@ -160,9 +160,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <span className="font-mono text-xs font-bold text-neutral-400">
                     {websiteService.number}.
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
-                    {websiteService.title}
-                  </span>
+                  <a href={websiteService.slug} onClick={(e) => handleServiceLink(e, websiteService.slug)}
+                    className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
+                    {websiteService.title} <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
                 {renderBadge(websiteService.status)}
               </div>
@@ -238,9 +239,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <span className="font-mono text-xs font-bold text-neutral-400">
                     {videoService.number}.
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
-                    {videoService.title}
-                  </span>
+                  <a href={videoService.slug} onClick={(e) => handleServiceLink(e, videoService.slug)}
+                    className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
+                    {videoService.title} <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
                 {renderBadge(videoService.status)}
               </div>
@@ -296,9 +298,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <span className="font-mono text-xs font-bold text-neutral-400">
                     {graphicService.number}.
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
-                    {graphicService.title}
-                  </span>
+                  <a href={graphicService.slug} onClick={(e) => handleServiceLink(e, graphicService.slug)}
+                    className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
+                    {graphicService.title} <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
                 {renderBadge(graphicService.status)}
               </div>
@@ -379,9 +382,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                   <span className="font-mono text-xs font-bold text-neutral-400">
                     {customAppService.number}.
                   </span>
-                  <span className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
-                    {customAppService.title}
-                  </span>
+                  <a href={customAppService.slug} onClick={(e) => handleServiceLink(e, customAppService.slug)}
+                    className="text-lg sm:text-xl font-bold text-[#111111] group-hover:text-[#FF7900] transition-colors">
+                    {customAppService.title} <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
                 {renderBadge(customAppService.status)}
               </div>

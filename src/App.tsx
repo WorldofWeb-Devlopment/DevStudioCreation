@@ -41,9 +41,9 @@ const NotFoundPage = React.lazy(() =>
 );
 
 const HOMEPAGE_SEO = {
-  title: 'DevStudioCreations | Web Design, Development & Creative Services',
+  title: 'DevStudioCreations | Video Editing, Design & Web Apps in Dindigul',
   description:
-    'DevStudioCreations helps businesses across India build professional websites, create impactful graphic designs, and produce engaging videos. Explore our creative services.',
+    'DevStudioCreations in Dindigul, Tamil Nadu offers video editing, graphic design, website development and custom web apps for businesses across India.',
   canonicalPath: '/',
 };
 

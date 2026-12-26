@@ -1,3 +1,4 @@
+import { staticPages } from './staticPages.ts';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -9,7 +10,7 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), staticPages()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

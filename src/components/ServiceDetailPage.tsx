@@ -1,3 +1,4 @@
+import { serviceSeo } from '../data/serviceSeo';
 import React, { useEffect } from 'react';
 import {
   ArrowLeft,
@@ -9,7 +10,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
-  PREFERRED_DOMAIN,
   SERVICE_PAGES,
   ServicePageData,
 } from '../data/seoData';
@@ -31,69 +31,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
 
-    const pageUrl = `${PREFERRED_DOMAIN}/${service.slug}`;
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${PREFERRED_DOMAIN}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: `${PREFERRED_DOMAIN}/#services`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: service.title,
-              item: pageUrl,
-            },
-          ],
-        },
-        {
-          '@type': 'Service',
-          '@id': `${pageUrl}#service`,
-          name: service.h1,
-          serviceType: service.title,
-          url: pageUrl,
-          description: service.metaDescription,
-          provider: {
-            '@id': `${PREFERRED_DOMAIN}/#organization`,
-          },
-          areaServed: {
-            '@type': 'Country',
-            name: 'India',
-          },
-        },
-        ...(!['video-editing', 'graphic-design'].includes(service.slug) ? [{
-          '@type': 'FAQPage',
-          mainEntity: service.faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        }] : []),
-      ],
-    };
-
-    updateDocumentSeo({
-      title: service.seoTitle,
-      description: service.metaDescription,
-      canonicalPath: `/${service.slug}`,
-      jsonLd,
-    });
-
+    updateDocumentSeo(serviceSeo(service));
     trackPageView(`/${service.slug}`, service.seoTitle);
   }, [service]);
 
