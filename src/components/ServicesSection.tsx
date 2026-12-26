@@ -279,6 +279,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                     Active Service
                   </span>
                 </div>
+                <a
+                  href={videoService.slug}
+                  onClick={(e) => handleServiceLink(e, videoService.slug)}
+                  className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-orange-600 hover:text-orange-700 transition-colors"
+                >
+                  View Video Work <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
@@ -330,6 +337,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
                     Active Service
                   </span>
                 </div>
+                <a
+                  href={graphicService.slug}
+                  onClick={(e) => handleServiceLink(e, graphicService.slug)}
+                  className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-orange-600 hover:text-orange-700 transition-colors"
+                >
+                  View Graphic Design Work <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </div>

@@ -16,6 +16,8 @@ import {
 import { updateDocumentSeo } from '../utils/seo';
 import { trackCtaClick, trackPageView } from '../utils/analytics';
 import { ContactSection } from './ContactSection';
+import { VideoWork } from './VideoWork';
+import { GraphicWork } from './GraphicWork';
 
 interface ServiceDetailPageProps {
   service: ServicePageData;
@@ -71,7 +73,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             name: 'India',
           },
         },
-        {
+        ...(!['video-editing', 'graphic-design'].includes(service.slug) ? [{
           '@type': 'FAQPage',
           mainEntity: service.faqs.map((faq) => ({
             '@type': 'Question',
@@ -81,7 +83,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               text: faq.answer,
             },
           })),
-        },
+        }] : []),
       ],
     };
 
@@ -199,6 +201,11 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           </div>
         </div>
 
+        {service.slug === 'video-editing' && <VideoWork />}
+        {service.slug === 'graphic-design' && <GraphicWork />}
+
+        {!['video-editing', 'graphic-design'].includes(service.slug) && (
+        <>
         {/* Key Benefits */}
         <section className="mt-14 md:mt-16">
           <p className="text-xs font-bold tracking-[0.22em] text-orange-600 uppercase font-mono mb-2">
@@ -401,6 +408,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             })}
           </div>
         </section>
+        </>
+        )}
       </div>
 
       {/* Contact / Enquiry Form Section */}

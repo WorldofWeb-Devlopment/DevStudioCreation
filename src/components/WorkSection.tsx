@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Eye, X, ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
 import { trackProjectView } from '../utils/analytics';
+import { VideoWork } from './VideoWork';
+import { GraphicWork } from './GraphicWork';
 
 interface WebsiteProject {
   id: string;
@@ -69,10 +71,10 @@ export const WorkSection: React.FC = () => {
             OUR WORK
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111113] tracking-tight">
-            Websites We've Brought To Life
+            Work We've Brought To Life
           </h2>
           <p className="mt-3 text-xs sm:text-sm md:text-base text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            Explore our website development projects, where creativity meets functionality to create meaningful digital experiences.
+            Explore our websites, video edits, and graphic designs, brought to life with creativity and care.
           </p>
         </div>
 
@@ -223,6 +225,8 @@ export const WorkSection: React.FC = () => {
             </div>
           ))}
         </div>
+        <VideoWork />
+        <GraphicWork />
       </div>
 
       {/* Project Detail Modal with Fixed Close Button & Backdrop Dismiss */}
