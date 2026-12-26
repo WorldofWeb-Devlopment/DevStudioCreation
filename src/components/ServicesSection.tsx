@@ -426,6 +426,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
             </div>
           </div>
         </div>
+        <nav aria-label="More services" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-semibold">
+          <a className="underline underline-offset-4 hover:text-orange-700" href="/logo-design">Logo design</a>
+          <a className="underline underline-offset-4 hover:text-orange-700" href="/website-redesign">Website redesign</a>
+          <a className="underline underline-offset-4 hover:text-orange-700" href="/business-website-development">Business websites</a>
+          <a className="underline underline-offset-4 hover:text-orange-700" href="/landing-page-development">Landing pages</a>
+          <a className="underline underline-offset-4 hover:text-orange-700" href="/portfolio-website-development">Portfolio websites</a>
+        </nav>
         <div className="mt-10 flex justify-center">
           <button
             onClick={scrollToContact}

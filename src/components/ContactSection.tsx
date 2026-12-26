@@ -268,7 +268,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNavigate }) =>
 
             {/* WhatsApp Icon */}
             <a
-              href="https://wa.me/919360108256?text=Hi%20DevStudioCreations,%20I'd%20like%20to%20enquire%20about%20a%20website%20development%20project."
+                href="https://wa.me/919360108256?text=Hi%20DevStudioCreations%2C%20I%20would%20like%20a%20project%20quote."
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackSocialClick('whatsapp')}

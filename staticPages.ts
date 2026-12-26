@@ -1,3 +1,4 @@
+import { redesignGuide } from './src/data/redesignGuide.ts';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
@@ -19,6 +20,10 @@ function content(service?: ServicePageData) {
        ${service.overview.map(text => `<p>${escapeHtml(text)}</p>`).join('')}
        ${!['video-editing', 'graphic-design'].includes(service.slug) ? `<h2>Deliverables</h2><ul>${service.deliverables.map(item =>
           `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+       ${service.slug === 'website-redesign' ? `<article id="redesign-checklist">
+         <h2>Website redesign checklist for small businesses</h2>
+         <ol>${redesignGuide.map(step => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join('')}</ol>
+       </article>` : ''}
        <h2>Frequently asked questions</h2>
        ${service.faqs.map(({question, answer}) =>
           `<h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p>`).join('')}` : ''}`
@@ -40,7 +45,13 @@ function replace(html: string, pattern: RegExp, value: string) {
 export function staticPages(): Plugin {
   return {
     name: 'static-service-pages',
-    apply: 'build',
+    // The React analytics utility owns initialization and route tracking.
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace(/<!-- Google Analytics 4 \(GA4\) Integration Container -->\s*<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]+"><\/script>\s*<script>[^<]*<\/script>/, '');
+      },
+    },
     writeBundle({ dir }) {
       if (!dir) throw new Error('Expected an HTML output directory');
       const template = readFileSync(join(dir, 'index.html'), 'utf8');

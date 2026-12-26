@@ -43,7 +43,7 @@ export function serviceSeo(service: ServicePageData) {
           name: 'India',
         },
       },
-      ...(!['video-editing', 'graphic-design'].includes(service.slug) ? [{
+      ...(service.faqs.length ? [{
         '@type': 'FAQPage',
         mainEntity: service.faqs.map((faq) => ({
           '@type': 'Question',

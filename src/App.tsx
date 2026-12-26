@@ -5,13 +5,15 @@
 
 import React, { useState, useCallback, useEffect, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroSection } from './components/HeroSection';
 import { MarqueeBanner } from './components/MarqueeBanner';
 import { initGA4, trackPageView } from './utils/analytics';
 import { updateDocumentSeo } from './utils/seo';
 import { SERVICE_PAGES } from './data/seoData';
 
 // Code-split below-the-fold and secondary route components to minimize initial bundle size
+const HeroSection = React.lazy(() =>
+  import('./components/HeroSection').then(m => ({ default: m.HeroSection }))
+);
 const AboutSection = React.lazy(() =>
   import('./components/AboutSection').then((m) => ({ default: m.AboutSection }))
 );
@@ -80,7 +82,6 @@ export default function App() {
   // Initialize GA4 and browser history popstate listener
   useEffect(() => {
     initGA4();
-    trackPageView();
 
     const handlePopState = () => {
       setCurrentPath(normalizePath(window.location.pathname));
@@ -89,10 +90,14 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update SEO metadata when on Homepage
+  // One explicit view per path, including back/forward navigation.
   useEffect(() => {
     if (currentPath === '/') {
       updateDocumentSeo(HOMEPAGE_SEO);
+    }
+    const page = SERVICE_PAGES[currentPath.slice(1)];
+    if (currentPath === '/' || page) {
+      trackPageView(currentPath, page?.seoTitle ?? HOMEPAGE_SEO.title);
     }
   }, [currentPath]);
 
@@ -137,7 +142,7 @@ export default function App() {
 
   // Preload below-the-fold modules during idle time or when intro reaches phase 2
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || currentPath !== '/') return;
     const preload = () => {
       import('./components/AboutSection');
       import('./components/ServicesSection');
@@ -153,7 +158,7 @@ export default function App() {
       });
       return () => (window as any).cancelIdleCallback(handle);
     }
-  }, [currentPhase]);
+  }, [currentPhase, currentPath]);
 
   // Resolve active route
   const cleanSlug = currentPath.replace(/^\//, '');
@@ -172,10 +177,12 @@ export default function App() {
         {currentPath === '/' ? (
           <>
             {/* Hero Section with Hyperspeed + TechText reveal animation */}
-            <HeroSection
-              introKey={introKey}
-              onIntroPhaseChange={handlePhaseChange}
-            />
+            <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+              <HeroSection
+                introKey={introKey}
+                onIntroPhaseChange={handlePhaseChange}
+              />
+            </Suspense>
 
             {/* Marquee Services Strip */}
             <div
