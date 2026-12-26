@@ -48,10 +48,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'website-development': {
     slug: 'website-development',
     title: 'Website Development',
-    seoTitle: 'Website Development Services in India | DevStudioCreations',
+    seoTitle: 'Website Development in Dindigul | DevStudioCreations',
     metaDescription:
-      'Custom website development services in India by DevStudioCreations. We build fast, mobile-responsive, SEO-ready websites for businesses, startups, and creators.',
-    h1: 'Custom Website Development Services in India',
+      'Get a mobile-friendly business website, portfolio or landing page from our Dindigul studio. Share your pages, timeline and goals for a quote.',
+    h1: 'Website Development in Dindigul, Tamil Nadu',
     subtitle:
       'Fast, mobile-responsive, and conversion-focused websites engineered for businesses, startups, schools, and creators across India.',
     status: 'AVAILABLE NOW',
@@ -431,17 +431,17 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'website-redesign': {
     slug: 'website-redesign',
     title: 'Website Redesign Services',
-    seoTitle: 'Website Redesign Services in India | Modernize Your Site | DevStudioCreations',
+    seoTitle: 'Website Redesign Services in India | DevStudioCreations',
     metaDescription:
-      'Professional website redesign services in India. Upgrade outdated layouts, fix mobile usability issues, improve Core Web Vitals speed, and preserve SEO equity.',
-    h1: 'Website Redesign & Performance Modernization Services',
+      'Planning a website redesign? Our Dindigul team reviews mobile layouts, speed, enquiry forms and redirects. Send your current URL for a project estimate.',
+    h1: 'Website Redesign Services in India',
     subtitle:
       'Transform slow, outdated, or non-responsive websites into fast, modern, mobile-friendly digital experiences while protecting your search visibility.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW · UI/UX & PERFORMANCE REVAMP',
     overview: [
       'If your existing website looks dated, breaks on mobile screens, loads slowly, or fails to generate enquiries, a strategic website redesign can revitalize how customers perceive your brand.',
-      'At DevStudioCreations, we approach website redesigns with both visual design and technical SEO care. We modernize your UI/UX, rebuild slow legacy pages with fast React and Tailwind CSS architecture, and implement proper canonical tags and 301/308 redirects so you never lose existing search traffic.',
+      'At DevStudioCreations, we approach website redesigns with both visual design and technical SEO care. We modernize your UI/UX, rebuild slow legacy pages with fast React and Tailwind CSS architecture, and implement proper canonical tags and 301/308 redirects to help preserve existing search visibility.',
     ],
     benefits: [
       {
@@ -525,10 +525,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'graphic-design': {
     slug: 'graphic-design',
     title: 'Graphic Design Services',
-    seoTitle: 'Graphic Design Services in India | Branding & Visuals | DevStudioCreations',
+    seoTitle: 'Graphic Design in Dindigul | DevStudioCreations',
     metaDescription:
-      'Creative graphic design services in India by DevStudioCreations. Brand identity systems, marketing posters, social media creatives, and visual assets.',
-    h1: 'Creative Graphic Design Services in India',
+      'Browse posters, brand designs and social media creatives from DevStudioCreations in Dindigul. Request a quote for print or digital artwork.',
+    h1: 'Graphic Design in Dindigul for Print and Social Media',
     subtitle:
       'Cohesive brand visuals, marketing posters, and social media creatives crafted to make your business memorable across digital and print channels.',
     status: 'AVAILABLE NOW',
@@ -613,10 +613,10 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'logo-design': {
     slug: 'logo-design',
     title: 'Logo Design Services',
-    seoTitle: 'Logo Design Services in India | Custom Brand Identity | DevStudioCreations',
+    seoTitle: 'Logo Design in Dindigul | DevStudioCreations',
     metaDescription:
-      'Custom logo design services in India by DevStudioCreations. Timeless, versatile brand marks and visual identities crafted for startups and businesses.',
-    h1: 'Custom Logo Design & Brand Identity Services in India',
+      'Need a logo for your business in Dindigul? Tell us your brand name and where the logo will appear, from shop signs to Instagram profiles.',
+    h1: 'Logo Design and Brand Identity in Dindigul',
     subtitle:
       'Distinctive, scalable logos and visual marks designed to anchor your brand across websites, mobile icons, packaging, and signage.',
     status: 'AVAILABLE NOW',
@@ -710,7 +710,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW',
     overview: [
-      'Video is the most powerful medium for capturing attention and explaining complex stories in seconds. Great editing transforms raw footage into a cohesive narrative through pacing, sound design, color grading, and motion graphics.',
+      'For a school event, send the programme order and the moments families should see. For a wedding Reel, share the couple’s favourite shots and the intended length. We can prepare a vertical social edit or a widescreen cut for a projector.',
       'Based in Dindigul, Tamil Nadu, DevStudioCreations edits Instagram Reels, YouTube videos and promotional films for businesses across India. You can send footage remotely and specify the language, target platform and preferred style.',
     ],
     benefits: [

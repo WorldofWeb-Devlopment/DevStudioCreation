@@ -1,3 +1,4 @@
+import { redesignGuide } from '../data/redesignGuide';
 import { serviceSeo } from '../data/serviceSeo';
 import React, { useEffect } from 'react';
 import {
@@ -14,7 +15,7 @@ import {
   ServicePageData,
 } from '../data/seoData';
 import { updateDocumentSeo } from '../utils/seo';
-import { trackCtaClick, trackPageView } from '../utils/analytics';
+import { trackCtaClick, trackSocialClick } from '../utils/analytics';
 import { ContactSection } from './ContactSection';
 import { VideoWork } from './VideoWork';
 import { GraphicWork } from './GraphicWork';
@@ -32,9 +33,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
 
     updateDocumentSeo(serviceSeo(service));
-    trackPageView(`/${service.slug}`, service.seoTitle);
   }, [service]);
 
+  const showWebsite = ['website-development', 'website-redesign', 'portfolio-website-development', 'business-website-development', 'landing-page-development'].includes(service.slug);
   const scrollToEnquiry = () => {
     trackCtaClick(`Enquire ${service.title}`, `service_page_${service.slug}`);
     const el = document.getElementById('contact');
@@ -129,7 +130,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </button>
 
             <a
-              href="https://wa.me/919360108256?text=Hi%20DevStudioCreations,%20I'd%20like%20to%20enquire%20about%20your%20services."
+              href={`https://wa.me/919360108256?text=${encodeURIComponent('Hi DevStudioCreations, I would like a quote for ' + service.title + '.')}`}
+              onClick={() => trackSocialClick('whatsapp', 'service_header')}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-full bg-[#FAF7F2] hover:bg-neutral-200/70 text-neutral-900 font-semibold text-xs sm:text-sm border border-[#E7E1D8] transition-all cursor-pointer"
@@ -142,8 +144,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         {service.slug === 'video-editing' && <VideoWork />}
         {service.slug === 'graphic-design' && <GraphicWork />}
 
-        {!['video-editing', 'graphic-design'].includes(service.slug) && (
-        <>
+        {service.slug === 'logo-design' && <GraphicWork />}
         {/* Key Benefits */}
         <section className="mt-14 md:mt-16">
           <p className="text-xs font-bold tracking-[0.22em] text-orange-600 uppercase font-mono mb-2">
@@ -202,7 +203,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         </section>
 
         {/* Deliverables & Featured Live Portfolio Example */}
-        <section className="mt-14 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <section className={showWebsite ? 'mt-14 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch' : 'mt-14 md:mt-16'}>
           <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-orange-600 uppercase font-mono mb-2">
@@ -232,6 +233,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </div>
           </div>
 
+          {showWebsite && (
           <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-emerald-700 uppercase font-mono mb-2">
@@ -275,8 +277,23 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </a>
             </div>
           </div>
+          )}
         </section>
 
+        {service.slug === 'website-redesign' && (
+          <article id="redesign-checklist" className="mt-12 rounded-3xl border border-orange-200 bg-orange-50 p-6 sm:p-9">
+            <h2 className="text-2xl font-bold">Website redesign checklist for small businesses</h2>
+            <ol className="mt-5 space-y-5">
+              {redesignGuide.map(({ title, body }, index) => (
+                <li key={title}>
+                  <h3 className="font-bold">{index + 1}. {title}</h3>
+                  <p className="mt-1 max-w-3xl leading-relaxed text-neutral-700">{body}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6">Starting from scratch? Explore <a className="font-semibold underline" href="/website-development">website development in Dindigul</a>.</p>
+          </article>
+        )}
         {/* Frequently Asked Questions */}
         <section className="mt-14 md:mt-16">
           <div className="flex items-center gap-2 mb-2">
@@ -346,8 +363,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             })}
           </div>
         </section>
-        </>
-        )}
       </div>
 
       {/* Contact / Enquiry Form Section */}
