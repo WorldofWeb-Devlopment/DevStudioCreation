@@ -1,9 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
-import Hyperspeed from './Hyperspeed.jsx';
 import TechText from './TechText.jsx';
 import { ArrowRight, ChevronDown, FastForward } from 'lucide-react';
 import { TIMELINE_CONFIG } from '../utils/introSequence';
 import { trackCtaClick } from '../utils/analytics';
+
+const Hyperspeed = React.lazy(() => import('./Hyperspeed.jsx'));
+
+// Avoid running a full-screen 3D scene in software on every frame.
+function canAnimateRoad() {
+  if (typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  const probe = document.createElement('canvas').getContext('webgl2', {
+    failIfMajorPerformanceCaveat: true,
+  });
+  if (!probe) return false;
+  probe.getExtension('WEBGL_lose_context')?.loseContext();
+  return true;
+}
 
 interface HeroSectionProps {
   introKey?: number;
@@ -16,6 +28,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onIntroPhaseChange,
   onSkipIntro
 }) => {
+  const [animateRoad] = useState(canAnimateRoad);
+
   // Check parameters or preferences
   const checkInitialConfig = () => {
     if (typeof window === 'undefined') {
@@ -23,12 +37,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
     const params = new URLSearchParams(window.location.search);
     const freeze = params.get('freezePhase') ? parseInt(params.get('freezePhase')!, 10) : null;
-    const autostart = params.get('autostart') === '1' || params.get('skipIntro') === '1';
+    const autostart = (!animateRoad && introKey === 0) || params.get('autostart') === '1' || params.get('skipIntro') === '1';
     return { freeze, autostart };
   };
 
 
   const initial = checkInitialConfig();
+  const playRoad = animateRoad || introKey > 0 || initial.freeze !== null;
   const [phaseNumber, setPhaseNumber] = useState<number>(() => {
     if (initial.freeze !== null) return initial.freeze;
     if (initial.autostart) return 5;
@@ -193,32 +208,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }`}
         aria-hidden={!hyperspeedFullscreen}
       >
-        <Hyperspeed
-          curve="winding"
-          curvature={1.3}
-          speed={1.6}
-          boost={3.8}
-          fov={100}
-          boostFov={140}
-          lanes={3}
-          roadWidth={11}
-          density={45}
-          trailLength={1.4}
-          lightSize={1.2}
-          poles={25}
-          dust={150}
-          glow={0.85}
-          theme="dark"
-          tailColors={['#F97316', '#EA580C', '#FB923C', '#FFFFFF']}
-          headColors={['#06B6D4', '#3B82F6', '#818CF8', '#FFFFFF']}
-          poleColors={['#F97316', '#FB923C']}
-          roadColor="#08080a"
-          lineColor="#27272a"
-          interactive={false}
-          boosting={isBoosting}
-          onBoostStart={() => setBoostAnnounced('Hyperspeed boost engaged')}
-          onBoostEnd={() => setBoostAnnounced('Hyperspeed stabilized')}
-        />
+        {/* Keep the outgoing scene only until its one-second fade completes. */}
+        {playRoad && phaseNumber <= 2 && (
+          <React.Suspense fallback={null}>
+            <Hyperspeed
+              curve="winding"
+              curvature={1.3}
+              speed={1.6}
+              boost={3.8}
+              fov={100}
+              boostFov={140}
+              lanes={3}
+              roadWidth={11}
+              density={45}
+              trailLength={1.4}
+              lightSize={1.2}
+              poles={25}
+              dust={150}
+              glow={0.85}
+              theme="dark"
+              tailColors={['#F97316', '#EA580C', '#FB923C', '#FFFFFF']}
+              headColors={['#06B6D4', '#3B82F6', '#818CF8', '#FFFFFF']}
+              poleColors={['#F97316', '#FB923C']}
+              roadColor="#08080a"
+              lineColor="#27272a"
+              interactive={false}
+              boosting={isBoosting}
+              onBoostStart={() => setBoostAnnounced('Hyperspeed boost engaged')}
+              onBoostEnd={() => setBoostAnnounced('Hyperspeed stabilized')}
+            />
+          </React.Suspense>
+        )}
 
         {/* Phase 1 Skip Button (top-right) & Brand Tagline (bottom) */}
         {hyperspeedFullscreen && (
@@ -248,29 +268,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }`}
         aria-hidden="true"
       >
-        <Hyperspeed
-          curve="winding"
-          curvature={0.8}
-          speed={0.7}
-          boost={2}
-          fov={85}
-          boostFov={110}
-          lanes={2}
-          roadWidth={12}
-          density={30}
-          trailLength={0.9}
-          lightSize={0.9}
-          dust={70}
-          glow={0.5}
-          theme="light"
-          tailColors={['#F97316', '#EA580C', '#FB923C']}
-          headColors={['#0284C7', '#6366F1', '#A855F7']}
-          roadColor="#EAE5DE"
-          lineColor="#DDD6CC"
-          background="transparent"
-          interactive={false}
-          boosting={false}
-        />
+        {playRoad && phaseNumber >= 2 && (
+          <React.Suspense fallback={null}>
+            <Hyperspeed
+              curve="winding"
+              curvature={0.8}
+              speed={0.7}
+              boost={2}
+              fov={85}
+              boostFov={110}
+              lanes={2}
+              roadWidth={12}
+              density={30}
+              trailLength={0.9}
+              lightSize={0.9}
+              dust={70}
+              glow={0}
+              theme="light"
+              tailColors={['#F97316', '#EA580C', '#FB923C']}
+              headColors={['#0284C7', '#6366F1', '#A855F7']}
+              roadColor="#EAE5DE"
+              lineColor="#DDD6CC"
+              background="transparent"
+              interactive={false}
+              boosting={false}
+            />
+          </React.Suspense>
+        )}
         {/* Soft radial vignette to keep typography crisp and readable */}
         <div className="absolute inset-0 bg-radial from-transparent via-[#FAF7F2]/40 to-[#FAF7F2] pointer-events-none" />
       </div>
