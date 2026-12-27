@@ -8,6 +8,7 @@ export interface ServicePageData {
   status: 'AVAILABLE NOW' | 'COMING SOON';
   badgeText: string;
   overview: string[];
+  quoteMessage?: string;
   benefits: {
     title: string;
     description: string;
@@ -243,28 +244,27 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'landing-page-development': {
     slug: 'landing-page-development',
     title: 'Landing Page Development',
-    seoTitle: 'Landing Page Design & Development Services in India | DevStudioCreations',
-    metaDescription:
-      'High-converting landing page design and development services in India. Built for product launches, ad campaigns, and lead generation with fast load times.',
-    h1: 'High-Converting Landing Page Development in India',
-    subtitle:
-      'Focused, fast-loading single-page experiences engineered for product launches, marketing campaigns, and high-intent lead generation.',
+    seoTitle: 'Landing Page Design Services in India | DevStudioCreations',
+    metaDescription: 'Get a mobile landing page for Google Ads or Instagram campaigns with WhatsApp, enquiry forms and GA4 tracking. Send your offer and launch date for a quote.',
+    h1: 'Landing Page Design & Development in India',
+    subtitle: 'Give people who tap your ad a clear next step, from checking availability to requesting a quote.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW · CAMPAIGN & PRODUCT PAGES',
     overview: [
-      'Unlike multi-purpose websites, a landing page has one focused mission: guiding visitors toward a specific action—whether that is submitting an enquiry, booking a consultation, or exploring a new product launch.',
-      'At DevStudioCreations, we design and build high-speed landing pages for Indian startups, creators, and businesses. Every section—from the above-the-fold headline to the call-to-action form—is structured to hold attention and minimize drop-offs on mobile and desktop.',
+      'For a wedding photographer, an Instagram ad could open a page with a short gallery, package details and a WhatsApp button asking about the wedding date. A visitor can make an enquiry without searching the full portfolio.',
+      'Our Dindigul studio designs and builds campaign pages for businesses across India. Send your ad, offer and preferred enquiry method. We match the headline to the ad and track clicks separately from completed forms.',
     ],
+    quoteMessage: 'Hi DevStudioCreations, I need a landing page. My offer is ___. Visitors will come from ___. I want them to ___. Launch date: ___.',
     benefits: [
       {
-        title: 'Single-Goal Conversion Architecture',
+        title: 'One clear action',
         description:
           'Clear visual hierarchy that guides visitors naturally from headline hook to value proposition, proof, and action.',
       },
       {
-        title: 'Instant Mobile Loading',
+        title: 'Mobile page speed',
         description:
-          'Ad-click visitors leave if a page takes too long to load. We optimize assets and code splitting for sub-second perceived rendering.',
+          'We resize images for smaller screens and delay nonessential scripts so the offer appears earlier.',
       },
       {
         title: 'Built-In GA4 Conversion Tracking',
@@ -294,7 +294,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
         step: '03',
         title: 'High-Speed Frontend Build',
         description:
-          'We code the landing page with clean React & Tailwind CSS, ensuring zero layout shifts (CLS) and smooth responsiveness.',
+          'We build responsive layouts and reserve space for images so buttons stay in place as the page loads.',
       },
       {
         step: '04',
@@ -312,19 +312,20 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     faqs: [
       {
-        question: 'How is a landing page different from a full website?',
-        answer:
-          'A landing page is a streamlined, focused page designed around a single campaign, product, or service offer to maximize enquiries, whereas a full website covers multiple company departments and resources.',
+        question: 'What do you need for a landing page quote?',
+        answer: 'Send the offer, target audience, ad copy or creative, launch date and the action you want visitors to take. Mention any booking tool, CRM or payment integration you need.',
       },
       {
-        question: 'Can the landing page be expanded into a full website later?',
-        answer:
-          'Yes. Because we build with modular React and Tailwind CSS components, your landing page can smoothly expand with additional pages as your business grows.',
+        question: 'Can the landing page use my existing website address?',
+        answer: 'Yes, when your hosting supports it. We can use a path such as /wedding-enquiry or a campaign subdomain and keep the rest of your site in place.',
       },
       {
-        question: 'Do you configure Google Analytics tracking on the landing page?',
-        answer:
-          'Yes, we set up GA4 event tracking for CTA clicks, form submissions, and social/WhatsApp clicks so you can measure campaign performance.',
+        question: 'Do I need a landing page or a full business website?',
+        answer: 'A landing page suits one offer and one audience. Choose a business website when customers need to compare multiple services, explore your work or find different locations.',
+      },
+      {
+        question: 'How will I know which campaign brought an enquiry?',
+        answer: 'Use a separate tagged link for each ad. We configure GA4 events for WhatsApp taps and successful forms. A WhatsApp tap shows intent. Confirm actual conversations in your inbox.',
       },
     ],
     relatedSlugs: [
@@ -337,18 +338,17 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'portfolio-website-development': {
     slug: 'portfolio-website-development',
     title: 'Portfolio Website Development',
-    seoTitle: 'Portfolio Website Development Services in India | DevStudioCreations',
-    metaDescription:
-      'Custom portfolio website development in India for artists, designers, photographers, developers, and freelancers. Showcase your work with a memorable digital presence.',
+    seoTitle: 'Portfolio Website Development in India | DevStudioCreations',
+    metaDescription: 'Explore photography and artist portfolio websites by DevStudioCreations. Compare mobile galleries, project stories and WhatsApp booking options for your site.',
     h1: 'Custom Portfolio Website Development in India',
-    subtitle:
-      'Bespoke portfolio websites for artists, creators, architects, freelancers, and studios who want their work presented in an unforgettable way.',
+    subtitle: 'Show the work you want to be hired for and give visitors a direct way to book or commission you.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW · CREATOR & STUDIO PORTFOLIOS',
     overview: [
-      'Generic link trees and social media feeds compress your best work into a uniform grid. A dedicated portfolio website gives you complete creative control over how clients and collaborators experience your craft.',
-      'As demonstrated in our live production build "My Sketchbook" (mysketchbook-amber.vercel.app), DevStudioCreations specializes in expressive, character-rich portfolio websites that pair artistic personality with rock-solid responsive engineering.',
+      'A photographer may want couples to explore full weddings and check dates. An illustrator may need a gallery with a story behind each piece and a way to request a commission. We build the site around how clients choose your work.',
+      'Compare the two examples below. Vivek Photography uses wedding galleries with AI-generated sample images. My Sketchbook pairs artwork with notes in a hand-drawn notebook layout.',
     ],
+    quoteMessage: 'Hi DevStudioCreations, I need a portfolio website for ___. I have about ___ projects and want clients to contact me by ___.',
     benefits: [
       {
         title: 'Tailored to Your Creative Style',
@@ -406,19 +406,16 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     faqs: [
       {
-        question: 'Can I see a live example of a portfolio website you built?',
-        answer:
-          'Yes! You can explore "My Sketchbook" (https://mysketchbook-amber.vercel.app/) directly from our Work section—a live artist portfolio and blog engineered and deployed by DevStudioCreations.',
+        question: 'What should I send for a portfolio website estimate?',
+        answer: 'Send a few projects you have permission to publish, your preferred categories and how you want clients to contact you. Include the approximate number of photos or videos.',
       },
       {
-        question: 'Will my artwork or photos load quickly without losing quality?',
-        answer:
-          'Yes. We use modern WebP compression, responsive image sizing, and lazy loading so your visuals look sharp while loading rapidly.',
+        question: 'Can clients book a photography session through WhatsApp?',
+        answer: 'Yes. We can open WhatsApp with a draft asking for the date, location and type of shoot so you can confirm availability directly.',
       },
       {
-        question: 'Can you include a blog or storytelling section in my portfolio?',
-        answer:
-          'Certainly. We can include dedicated sections for project stories, creative notes, or articles alongside your main gallery.',
+        question: 'Can I include stories alongside the gallery?',
+        answer: 'Yes. We can pair individual projects with notes, a brief or a full case study. The My Sketchbook example uses illustrated blog entries.',
       },
     ],
     relatedSlugs: [
@@ -432,17 +429,16 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     slug: 'website-redesign',
     title: 'Website Redesign Services',
     seoTitle: 'Website Redesign Services in India | DevStudioCreations',
-    metaDescription:
-      'Planning a website redesign? Our Dindigul team reviews mobile layouts, speed, enquiry forms and redirects. Send your current URL for a project estimate.',
+    metaDescription: 'Redesign your existing website with our Dindigul team. We review mobile speed, enquiry forms and URL changes. Share your site for a page-by-page estimate.',
     h1: 'Website Redesign Services in India',
-    subtitle:
-      'Transform slow, outdated, or non-responsive websites into fast, modern, mobile-friendly digital experiences while protecting your search visibility.',
+    subtitle: 'Keep the pages that bring customers in. Fix the parts that make it hard to enquire.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW · UI/UX & PERFORMANCE REVAMP',
     overview: [
-      'If your existing website looks dated, breaks on mobile screens, loads slowly, or fails to generate enquiries, a strategic website redesign can revitalize how customers perceive your brand.',
-      'At DevStudioCreations, we approach website redesigns with both visual design and technical SEO care. We modernize your UI/UX, rebuild slow legacy pages with fast React and Tailwind CSS architecture, and implement proper canonical tags and 301/308 redirects to help preserve existing search visibility.',
+      'Send us your website URL and one task customers struggle with. For example, a visitor might find your services on Google but have to hunt for a phone number or fill out a long form on mobile.',
+      'Our website redesign team in Dindigul reviews that journey first. We separate the pages worth keeping from those that need a new layout, then plan the content, redirects and tracking before launch.',
     ],
+    quoteMessage: 'Hi DevStudioCreations, I need a website redesign estimate. My website URL is ___. The main issue is ___. My target launch date is ___.',
     benefits: [
       {
         title: 'Modernized UI & Brand Refresh',
@@ -457,7 +453,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       {
         title: 'SEO-Safe Migration & Redirects',
         description:
-          'We audit your current URLs, canonical tags, and sitemap to ensure clean redirects and zero broken links during the transition.',
+          'We audit your current URLs, canonical tags, and sitemap and test the destination of each changed link before launch.',
       },
       {
         title: 'Improved Mobile Conversion Flow',
@@ -500,19 +496,20 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     faqs: [
       {
-        question: 'Will redesigning my website hurt my current Google Search Console indexing?',
-        answer:
-          'When done properly with canonical URL alignment, clean sitemap updates, and permanent redirects for changed URLs, a redesign resolves technical indexing errors and improves user engagement signals.',
+        question: 'How much does a website redesign cost in India?',
+        answer: 'The estimate depends on the number of distinct layouts, the content to move and integrations such as booking or payment tools. Send your URL, the pages you want changed and your deadline so we can quote each part.',
       },
       {
-        question: 'Can I keep my existing domain name and email?',
-        answer:
-          'Yes. Your domain name and business email remain completely yours—we simply deploy the upgraded website to your domain.',
+        question: 'Can you revamp just the homepage or enquiry form?',
+        answer: 'Yes. If your service pages already work well, we can focus on the homepage, mobile navigation or enquiry form. We agree on what stays unchanged before starting.',
       },
       {
-        question: 'Can you rewrite or improve our existing website copy during the redesign?',
-        answer:
-          'Yes. We help refine headings, service descriptions, and call-to-action copy so it reads naturally and clearly communicates your value.',
+        question: 'Will I lose my Google rankings after a redesign?',
+        answer: 'Rankings can change. We keep useful URLs, redirect moved pages to their closest replacements and check search clicks and enquiries after launch.',
+      },
+      {
+        question: 'Can I keep my domain and business email?',
+        answer: 'Yes. We review your current hosting and email setup before any domain changes and keep existing mail records in the launch plan.',
       },
     ],
     relatedSlugs: [
