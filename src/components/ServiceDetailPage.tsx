@@ -128,12 +128,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               onClick={scrollToEnquiry}
               className="px-7 py-3.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all cursor-pointer flex items-center gap-2 active:scale-95"
             >
-              <span>Start Your Enquiry</span>
+              <span>{service.quoteMessage ? 'Request a quote' : 'Start Your Enquiry'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <a
-              href={`https://wa.me/919360108256?text=${encodeURIComponent('Hi DevStudioCreations, I would like a quote for ' + service.title + '.')}`}
+              href={`https://wa.me/919360108256?text=${encodeURIComponent(service.quoteMessage ?? `Hi DevStudioCreations, I would like a quote for ${service.title}.`)}`}
               onClick={() => trackSocialClick('whatsapp', 'service_header')}
               target="_blank"
               rel="noopener noreferrer"
@@ -284,6 +284,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
               </div>
             ))}
         </section>
+
+        {service.slug === 'landing-page-development' && (
+          <section id="campaign-brief" className="mt-12 rounded-3xl border border-orange-200 bg-orange-50 p-6 sm:p-9">
+            <h2 className="text-2xl font-bold">Plan your campaign page</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-neutral-700">
+              Write down the exact promise in your ad, one example that supports it and the question a customer needs answered before contacting you.
+            </p>
+            <a href="https://github.com/WorldofWeb-Devlopment/DevStudioCreation/blob/main/campaign-brief.md"
+              className="mt-4 inline-block font-semibold underline underline-offset-4">
+              Open the free campaign brief with a worked example
+            </a>
+          </section>
+        )}
 
         {service.slug === 'website-redesign' && (
           <article id="redesign-checklist" className="mt-12 rounded-3xl border border-orange-200 bg-orange-50 p-6 sm:p-9">

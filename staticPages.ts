@@ -18,15 +18,20 @@ function content(service?: ServicePageData) {
     ? `<h1>${escapeHtml(service.h1)}</h1>
        <p>${escapeHtml(service.subtitle)}</p>
        ${service.overview.map(text => `<p>${escapeHtml(text)}</p>`).join('')}
-       ${!['video-editing', 'graphic-design'].includes(service.slug) ? `<h2>Deliverables</h2><ul>${service.deliverables.map(item =>
+       <h2>Deliverables</h2><ul>${service.deliverables.map(item =>
           `<li>${escapeHtml(item)}</li>`).join('')}</ul>
        ${service.slug === 'website-redesign' ? `<article id="redesign-checklist">
          <h2>Website redesign checklist for small businesses</h2>
          <ol>${redesignGuide.map(step => `<li><h3>${escapeHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join('')}</ol>
        </article>` : ''}
+       ${service.slug === 'landing-page-development' ? `<section id="campaign-brief">
+         <h2>Plan your campaign page</h2>
+         <p>Write down the exact promise in your ad, one example that supports it and the question a customer needs answered before contacting you.</p>
+         <a href="https://github.com/WorldofWeb-Devlopment/DevStudioCreation/blob/main/campaign-brief.md">Open the free campaign brief with a worked example</a>
+       </section>` : ''}
        <h2>Frequently asked questions</h2>
        ${service.faqs.map(({question, answer}) =>
-          `<h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p>`).join('')}` : ''}`
+          `<h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p>`).join('')}`
     : `<h1>DevStudioCreations</h1>
        <p>We edit videos, design graphics and build websites and custom web apps
        in Dindigul, Tamil Nadu, for businesses across India.</p>`;
