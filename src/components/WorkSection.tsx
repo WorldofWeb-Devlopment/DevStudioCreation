@@ -48,17 +48,17 @@ export const WorkSection: React.FC = () => {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-8">
+        <div className="mx-auto grid max-w-xl grid-cols-1 gap-6 min-[900px]:max-w-none min-[900px]:grid-cols-2">
           {websiteProjects.map((project) => (
             <div
               key={project.id}
               id={project.id}
-              className="group scroll-mt-28 bg-white rounded-3xl p-6 sm:p-9 border border-[#E7E1D8] shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+              className="group scroll-mt-28 bg-white min-w-0 rounded-3xl p-4 lg:p-5 border border-[#E7E1D8] shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
             >
               {/* Card Thumbnail: Browser Preview Frame with seamless fitting */}
               <div
                 onClick={() => handleOpenProject(project)}
-                className="w-full min-h-64 sm:min-h-0 sm:aspect-[16/9] rounded-2xl overflow-hidden relative cursor-pointer bg-[#E4CAA6] border border-[#d8be9a] shadow-inner group/thumb flex flex-col justify-between"
+                className="w-full h-64 sm:h-auto sm:aspect-[16/9] sm:min-h-60 shrink-0 rounded-2xl overflow-hidden relative cursor-pointer bg-[#E4CAA6] border border-[#d8be9a] shadow-inner group/thumb flex flex-col justify-between"
               >
                 {/* Browser Top Window Bar */}
                 <div className="w-full px-4 py-2.5 bg-[#d9bd98]/70 backdrop-blur-xs border-b border-[#cbb08b] flex items-center justify-between text-neutral-800 z-10 shrink-0">
@@ -83,16 +83,16 @@ export const WorkSection: React.FC = () => {
                 </div>
 
                 {/* Preview Content Area: Website preview */}
-                <div className="flex-1 w-full px-4 sm:px-8 py-3 flex items-center justify-between relative overflow-hidden">
+                <div className="flex-1 w-full px-3 sm:px-4 py-2 flex items-center justify-between relative overflow-hidden">
                   {/* Left Column: Website Typography Mockup */}
-                  <div className="max-w-[60%] sm:max-w-[50%] z-10 space-y-2 text-left">
+                  <div className="max-w-[60%] sm:max-w-[54%] z-10 space-y-1.5 text-left">
                     <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#333333]/10 text-neutral-800 font-mono text-[10px] sm:text-xs font-semibold tracking-wider uppercase">
                       {project.label}
                     </span>
-                    <h4 className="text-base break-words sm:text-2xl md:text-3xl font-extrabold text-[#333333] tracking-tight leading-tight">
+                    <h4 className="text-base break-words sm:text-xl lg:text-2xl font-extrabold text-[#333333] tracking-tight leading-tight">
                       {project.title}
                     </h4>
-                    <p className="text-[11px] sm:text-xs md:text-sm text-neutral-700 line-clamp-2 leading-relaxed font-medium">
+                    <p className="text-[11px] sm:text-xs text-neutral-700 line-clamp-2 leading-relaxed font-medium">
                       {project.caption}
                     </p>
                     <div className="pt-1">
@@ -104,7 +104,7 @@ export const WorkSection: React.FC = () => {
                   </div>
 
                   {/* Right Column: Project artwork */}
-                  <div className="h-full max-h-[280px] sm:max-h-[320px] w-[40%] sm:w-[50%] flex items-center justify-center p-1 sm:p-2">
+                  <div className="h-full max-h-[280px] sm:max-h-[320px] w-[40%] sm:w-[46%] flex items-center justify-center p-1 sm:p-2">
                     <picture className="w-full h-full flex items-center justify-center">
                       <source srcSet={project.webp} type="image/webp" />
                       <img
@@ -134,9 +134,9 @@ export const WorkSection: React.FC = () => {
 
 
               {/* Card Meta Content */}
-              <div className="mt-6 flex-1 flex flex-col justify-between">
+              <div className="mt-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-col items-start gap-2">
                     <span className="text-xs font-mono font-semibold uppercase tracking-wider text-orange-600">
                       {project.category}
                     </span>
@@ -152,21 +152,21 @@ export const WorkSection: React.FC = () => {
                     </div>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#111113] group-hover:text-orange-500 transition-colors mt-2.5">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#111113] group-hover:text-orange-500 transition-colors mt-2.5">
                     {project.title}
                   </h3>
 
-                  <p className="mt-2.5 text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal">
+                  <p className="mt-2 text-sm text-neutral-600 leading-relaxed font-normal">
                     {project.summary}
                   </p>
                 </div>
 
                 {/* Action buttons */}
-                <div className="mt-7 pt-5 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 flex-wrap">
+                <div className="mt-4 pt-4 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <button
                       onClick={() => handleOpenProject(project)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-900 hover:text-white transition-all cursor-pointer active:scale-95 shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-900 hover:text-white transition-all cursor-pointer active:scale-95 shadow-xs"
                       aria-label={`View ${project.title} project details`}
                     >
                       <span>View Details</span>
@@ -178,7 +178,7 @@ export const WorkSection: React.FC = () => {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 transition-all cursor-pointer active:scale-95 shadow-md shadow-orange-500/25"
+                        className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 transition-all cursor-pointer active:scale-95 shadow-md shadow-orange-500/25"
                       >
                         <span>Visit Live Site</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -186,7 +186,7 @@ export const WorkSection: React.FC = () => {
                     )}
                   </div>
 
-                  <span className="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1.5">
+                  <span className="sr-only">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Live Production Site</span>
                   </span>
