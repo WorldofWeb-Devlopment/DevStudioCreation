@@ -1,3 +1,4 @@
+import { borderGlow } from './BorderGlow';
 import { websiteProjects } from '../data/websiteProjects';
 import { redesignGuide } from '../data/redesignGuide';
 import { serviceSeo } from '../data/serviceSeo';
@@ -238,7 +239,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           {showWebsite && websiteProjects
             .filter(project => showBoth || project.id === 'my-sketchbook')
             .map(project => (
-              <div key={project.id} className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
+              <div key={project.id} {...borderGlow} className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
                 <div>
                   <p className="text-xs font-bold tracking-[0.2em] text-emerald-700 uppercase font-mono mb-2">
                     LIVE PRODUCTION SHOWCASE

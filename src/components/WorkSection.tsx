@@ -1,3 +1,4 @@
+import { borderGlow } from './BorderGlow';
 import { websiteProjects, type WebsiteProject } from '../data/websiteProjects';
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Eye, X, ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
@@ -53,7 +54,8 @@ export const WorkSection: React.FC = () => {
             <div
               key={project.id}
               id={project.id}
-              className="group scroll-mt-28 bg-white min-w-0 rounded-3xl p-4 lg:p-5 border border-[#E7E1D8] shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+              {...borderGlow}
+              className="group scroll-mt-28 bg-white min-w-0 rounded-3xl p-4 lg:p-5 border border-[#E7E1D8] shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
             >
               {/* Card Thumbnail: Browser Preview Frame with seamless fitting */}
               <div

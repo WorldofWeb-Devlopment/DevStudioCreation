@@ -1,3 +1,4 @@
+import { borderGlow } from './BorderGlow';
 import React, { useState } from 'react';
 
 const designs = Array.from({ length: 22 }, (_, index) => {
@@ -26,7 +27,7 @@ export const GraphicWork: React.FC = () => {
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {visibleDesigns.map((design) => (
           <a
-            key={design.number}
+            key={design.number} {...borderGlow}
             href={design.src}
             target="_blank"
             rel="noopener noreferrer"

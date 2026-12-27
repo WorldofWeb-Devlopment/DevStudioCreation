@@ -1,0 +1,39 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-border-glow] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-border-glow]::before,
+  [data-border-glow]::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: var(--edge-strength, 0);
+    transition: opacity 150ms ease-out;
+  }
+
+  [data-border-glow]::before {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(white, white) padding-box,
+      radial-gradient(at 80% 55%, #ffb347, transparent 55%) border-box,
+      radial-gradient(at 8% 6%, #f59e0b, transparent 55%) border-box,
+      linear-gradient(#ff6b00, #ff6b00) border-box;
+    mask-image: conic-gradient(from var(--edge-angle, 0rad),
+      black 8%, transparent 18% 82%, black 92%);
+    z-index: -1;
+  }
+
+  [data-border-glow]::after {
+    box-shadow: 0 0 4px hsl(28 95% 60% / 45%),
+                0 0 20px hsl(28 95% 60% / 25%),
+                inset 0 0 8px hsl(28 95% 60% / 16%);
+    mask-image: conic-gradient(from var(--edge-angle, 0rad),
+      black 3%, transparent 13% 87%, black 97%);
+    mask-clip: no-clip;
+  }
+}

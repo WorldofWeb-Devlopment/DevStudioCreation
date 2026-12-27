@@ -1,3 +1,4 @@
+import { borderGlow } from './BorderGlow';
 import React from 'react';
 
 const videos = [
@@ -19,7 +20,7 @@ export const VideoWork: React.FC = () => (
     </p>
     <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {videos.map((video) => (
-        <article key={video.src} className="bg-white rounded-2xl p-4 border border-[#E7E1D8] shadow-sm">
+        <article key={video.src} {...borderGlow} className="bg-white rounded-2xl p-4 border border-[#E7E1D8] shadow-sm">
           <video
             className="w-full aspect-[9/16] rounded-xl bg-neutral-900 object-contain"
             controls

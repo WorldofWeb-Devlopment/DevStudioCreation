@@ -1,3 +1,4 @@
+import { borderGlow } from './BorderGlow';
 import React from 'react';
 import { Globe, Video, Palette, Code2, ArrowRight } from 'lucide-react';
 import { trackCtaClick } from '../utils/analytics';
@@ -154,7 +155,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
           {/* Row 1: Website Development (AVAILABLE NOW) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
             {/* Card - Without extra button inside the card */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div {...borderGlow} className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-neutral-400">
@@ -233,7 +234,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
           {/* Row 2: Video Editing & Graphic Design */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Video Editing */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div {...borderGlow} className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-neutral-400">
@@ -292,7 +293,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
             </div>
 
             {/* Graphic Design */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div {...borderGlow} className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-neutral-400">
@@ -376,7 +377,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigate }) 
             </div>
 
             {/* Card */}
-            <div className="order-1 md:order-2 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
+            <div {...borderGlow} className="order-1 md:order-2 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] shadow-sm hover:shadow-md transition-all duration-300 group flex flex-col justify-between">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-neutral-400">
