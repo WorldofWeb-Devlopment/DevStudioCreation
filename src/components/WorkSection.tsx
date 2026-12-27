@@ -1,3 +1,4 @@
+import { VivekShowcase } from './VivekShowcase';
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Eye, X, ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
 import { trackProjectView } from '../utils/analytics';
@@ -78,8 +79,8 @@ export const WorkSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Featured Project Showcase: centered single card */}
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto space-y-8">
+          <VivekShowcase />
           {websiteProjects.map((project) => (
             <div
               key={project.id}

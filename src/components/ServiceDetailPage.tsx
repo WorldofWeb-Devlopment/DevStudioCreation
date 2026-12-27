@@ -1,3 +1,4 @@
+import { VivekShowcase } from './VivekShowcase';
 import { redesignGuide } from '../data/redesignGuide';
 import { serviceSeo } from '../data/serviceSeo';
 import React, { useEffect } from 'react';
@@ -279,6 +280,12 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
           </div>
           )}
         </section>
+
+        {['website-development', 'portfolio-website-development'].includes(service.slug) && (
+          <div className="mt-8">
+            <VivekShowcase />
+          </div>
+        )}
 
         {service.slug === 'website-redesign' && (
           <article id="redesign-checklist" className="mt-12 rounded-3xl border border-orange-200 bg-orange-50 p-6 sm:p-9">
