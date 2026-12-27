@@ -49,16 +49,16 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'website-development': {
     slug: 'website-development',
     title: 'Website Development',
-    seoTitle: 'Website Development in Dindigul | DevStudioCreations',
+    seoTitle: 'Website Design Company in Dindigul | DevStudioCreations',
     metaDescription:
-      'Get a mobile-friendly business website, portfolio or landing page from our Dindigul studio. Share your pages, timeline and goals for a quote.',
-    h1: 'Website Development in Dindigul, Tamil Nadu',
+      'Need a website designer in Dindigul or Vedasandur? Get a mobile-friendly business website, portfolio or landing page with WhatsApp enquiries.',
+    h1: 'Website Design and Development in Dindigul',
     subtitle:
-      'Fast, mobile-responsive, and conversion-focused websites engineered for businesses, startups, schools, and creators across India.',
+      'We build websites for shops, schools and service businesses in Dindigul and Vedasandur, with clear ways to call, get directions or request a quote.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW · ACCEPTING PROJECTS',
     overview: [
-      'Your website is the digital headquarters of your business. At DevStudioCreations, we design and engineer modern websites that combine clean visual storytelling with fast loading speeds, mobile responsiveness, and search engine visibility for clients across India.',
+      'For example, a photographer in Dindigul can show wedding galleries by venue and let couples check availability on WhatsApp. A school can put admission dates, campus directions and the enquiry form together on one page.',
       'Whether you are launching a new business website, upgrading an outdated platform, or building an interactive web experience, our engineering workflow focuses on clean architecture, Core Web Vitals performance, and clear user journeys that turn visitors into genuine enquiries.',
     ],
     benefits: [
@@ -118,6 +118,11 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
       'Fast edge deployment with SSL security (HTTPS)',
     ],
     faqs: [
+      {
+        question: 'How do I choose a website designing company near me in Dindigul?',
+        answer:
+          'Ask to see a live website on your phone. Try finding a service, checking directions and sending an enquiry. Then ask what the quote covers, who owns the domain and how future updates are handled.',
+      },
       {
         question: 'Do you work with businesses outside Dindigul and Tamil Nadu?',
         answer:
@@ -698,12 +703,12 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
   'video-editing': {
     slug: 'video-editing',
     title: 'Video Editing Services',
-    seoTitle: 'Video Editing in Dindigul | Reels & YouTube | DevStudioCreations',
+    seoTitle: 'Video Editing Services in Dindigul | DevStudioCreations',
     metaDescription:
       'DevStudioCreations edits Reels, YouTube videos and brand promos in Dindigul, Tamil Nadu. Send footage remotely from anywhere in India for a quote.',
-    h1: 'Video Editing in Dindigul and Across India',
+    h1: 'Video Editing in Dindigul for Reels and YouTube',
     subtitle:
-      'High-retention video editing, color grading, and motion graphics crafted for brand promos, YouTube creators, and social media Reels across India.',
+      'Need a video editor in Dindigul or Vedasandur? Send your footage for a product Reel, a school event highlight video or a full YouTube edit.',
     status: 'AVAILABLE NOW',
     badgeText: 'AVAILABLE NOW',
     overview: [
@@ -766,7 +771,7 @@ export const SERVICE_PAGES: Record<string, ServicePageData> = {
     ],
     faqs: [
       {
-        question: 'Can I book video editing in Dindigul?',
+        question: 'Can I book video editing in Dindigul or Vedasandur without visiting the studio?',
         answer:
           'Yes. Send a sample of your footage, the total raw duration, desired final length and deadline. We use those details to confirm the scope and quote.',
       },
