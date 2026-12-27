@@ -1,21 +1,9 @@
-import { VivekShowcase } from './VivekShowcase';
+import { websiteProjects, type WebsiteProject } from '../data/websiteProjects';
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Eye, X, ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
 import { trackProjectView } from '../utils/analytics';
 import { VideoWork } from './VideoWork';
 import { GraphicWork } from './GraphicWork';
-
-interface WebsiteProject {
-  id: string;
-  title: string;
-  category: 'Website Development';
-  tag: string;
-  summary: string;
-  image: string;
-  deliverables: string[];
-  techStack: string[];
-  liveUrl?: string;
-}
 
 export const WorkSection: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<WebsiteProject | null>(null);
@@ -44,25 +32,6 @@ export const WorkSection: React.FC = () => {
     };
   }, [selectedProject]);
 
-  const websiteProjects: WebsiteProject[] = [
-    {
-      id: 'my-sketchbook',
-      title: 'My Sketchbook',
-      category: 'Website Development',
-      tag: 'Artist Portfolio & Blog',
-      summary: 'A creative journey through stories, sketches, and imagination. Built with responsive notebook paper textures, floating animated doodles, a featured artwork gallery, and storytelling blog notes.',
-      image: '/assets/projects/sketchbook-hero.png',
-      deliverables: [
-        'Hand-drawn doodle aesthetic & notebook textured UI',
-        'Interactive featured sketch gallery & artwork showcase',
-        'Integrated artist blog stories with sticky-note typography',
-        'High-performance responsive design deployed live on Vercel',
-      ],
-      techStack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Web', 'Vercel'],
-      liveUrl: 'https://mysketchbook-amber.vercel.app/',
-    },
-  ];
-
   return (
     <section id="work" className="py-20 md:py-28 px-4 md:px-8 bg-[#FAF7F2]">
       <div className="max-w-5xl mx-auto">
@@ -80,16 +49,16 @@ export const WorkSection: React.FC = () => {
         </div>
 
         <div className="max-w-3xl mx-auto space-y-8">
-          <VivekShowcase />
           {websiteProjects.map((project) => (
             <div
               key={project.id}
-              className="group bg-white rounded-3xl p-6 sm:p-9 border border-[#E7E1D8] shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
+              id={project.id}
+              className="group scroll-mt-28 bg-white rounded-3xl p-6 sm:p-9 border border-[#E7E1D8] shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
             >
               {/* Card Thumbnail: Browser Preview Frame with seamless fitting */}
               <div
                 onClick={() => handleOpenProject(project)}
-                className="w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden relative cursor-pointer bg-[#E4CAA6] border border-[#d8be9a] shadow-inner group/thumb flex flex-col justify-between"
+                className="w-full min-h-64 sm:min-h-0 sm:aspect-[16/9] rounded-2xl overflow-hidden relative cursor-pointer bg-[#E4CAA6] border border-[#d8be9a] shadow-inner group/thumb flex flex-col justify-between"
               >
                 {/* Browser Top Window Bar */}
                 <div className="w-full px-4 py-2.5 bg-[#d9bd98]/70 backdrop-blur-xs border-b border-[#cbb08b] flex items-center justify-between text-neutral-800 z-10 shrink-0">
@@ -101,9 +70,9 @@ export const WorkSection: React.FC = () => {
                   </div>
 
                   {/* Browser Address Bar Pill */}
-                  <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/70 border border-black/10 text-[10px] sm:text-[11px] font-mono text-neutral-700 shadow-2xs max-w-[220px] sm:max-w-[300px] truncate">
+                  <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/70 border border-black/10 text-[10px] sm:text-[11px] font-mono text-neutral-700 shadow-2xs min-w-0 mx-1 max-w-[220px] sm:max-w-[300px] truncate">
                     <Globe className="w-3 h-3 text-neutral-500 shrink-0" />
-                    <span className="truncate">mysketchbook-amber.vercel.app</span>
+                    <span className="truncate">{new URL(project.liveUrl).hostname}</span>
                   </div>
 
                   {/* Live Status Badge */}
@@ -113,18 +82,18 @@ export const WorkSection: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Preview Content Area: Character completely fitted without cropping */}
+                {/* Preview Content Area: Website preview */}
                 <div className="flex-1 w-full px-4 sm:px-8 py-3 flex items-center justify-between relative overflow-hidden">
                   {/* Left Column: Website Typography Mockup */}
-                  <div className="max-w-[50%] z-10 space-y-2 text-left">
+                  <div className="max-w-[60%] sm:max-w-[50%] z-10 space-y-2 text-left">
                     <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#333333]/10 text-neutral-800 font-mono text-[10px] sm:text-xs font-semibold tracking-wider uppercase">
-                      Artist Portfolio
+                      {project.label}
                     </span>
-                    <h4 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#333333] tracking-tight leading-tight">
-                      My Sketchbook
+                    <h4 className="text-base break-words sm:text-2xl md:text-3xl font-extrabold text-[#333333] tracking-tight leading-tight">
+                      {project.title}
                     </h4>
                     <p className="text-[11px] sm:text-xs md:text-sm text-neutral-700 line-clamp-2 leading-relaxed font-medium">
-                      A creative journey through stories, sketches, and imagination.
+                      {project.caption}
                     </p>
                     <div className="pt-1">
                       <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F8C8B0] text-[#333333] font-bold text-[10px] sm:text-[11px] shadow-xs border border-[#333333]/15">
@@ -134,13 +103,13 @@ export const WorkSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Right Column: Character Artwork (100% un-cropped, fitted) */}
-                  <div className="h-full max-h-[280px] sm:max-h-[320px] w-[50%] flex items-center justify-center p-1 sm:p-2">
+                  {/* Right Column: Project artwork */}
+                  <div className="h-full max-h-[280px] sm:max-h-[320px] w-[40%] sm:w-[50%] flex items-center justify-center p-1 sm:p-2">
                     <picture className="w-full h-full flex items-center justify-center">
-                      <source srcSet="/assets/projects/sketchbook-hero.webp" type="image/webp" />
+                      <source srcSet={project.webp} type="image/webp" />
                       <img
                         src={project.image}
-                        alt={`${project.title} – Custom Artist Portfolio Website Development in India by DevStudioCreations`}
+                        alt={`${project.title} – Website preview by DevStudioCreations`}
                         className="w-full h-full object-contain transition-transform duration-500 group-hover/thumb:scale-105 drop-shadow-sm"
                         loading="lazy"
                         decoding="async"
@@ -155,7 +124,7 @@ export const WorkSection: React.FC = () => {
                 <div className="px-4 py-2 bg-[#d9bd98]/50 border-t border-[#cbb08b]/80 flex items-center justify-between text-xs text-neutral-800 z-10">
                   <span className="font-mono text-[11px] text-neutral-700 font-semibold flex items-center gap-1.5">
                     <Eye className="w-3.5 h-3.5 text-orange-600" />
-                    <span>Click anywhere to view full project preview</span>
+                    <span>Preview project</span>
                   </span>
                   <span className="font-mono text-[11px] text-orange-700 underline underline-offset-2 font-bold">
                     View Details →
@@ -194,9 +163,9 @@ export const WorkSection: React.FC = () => {
 
                 {/* Action buttons */}
                 <div className="mt-7 pt-5 border-t border-neutral-100 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 flex-wrap">
                     <button
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => handleOpenProject(project)}
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-neutral-900 bg-neutral-100 hover:bg-neutral-900 hover:text-white transition-all cursor-pointer active:scale-95 shadow-xs"
                       aria-label={`View ${project.title} project details`}
                     >
@@ -253,10 +222,10 @@ export const WorkSection: React.FC = () => {
 
             {/* Scrollable content area */}
             <div className="overflow-y-auto p-6 sm:p-8">
-              {/* Modal Image: Seamless character presentation without cropping */}
+              {/* Modal Image: Project artwork */}
               <div className="w-full h-56 sm:h-64 rounded-2xl overflow-hidden relative mb-5 bg-[#E4CAA6] border border-[#d8be9a] shadow-inner flex items-center justify-center p-2">
                 <picture className="h-full flex items-center justify-center">
-                  <source srcSet="/assets/projects/sketchbook-hero.webp" type="image/webp" />
+                  <source srcSet={selectedProject.webp} type="image/webp" />
                   <img
                     src={selectedProject.image}
                     alt={`${selectedProject.title} – Portfolio Website Preview by DevStudioCreations`}
@@ -274,7 +243,7 @@ export const WorkSection: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                <div className="absolute bottom-3 left-4 right-4 flex flex-col sm:flex-row gap-1 items-start sm:items-center justify-between">
                   <span className="text-xs font-mono font-bold text-neutral-800 bg-white/80 px-2.5 py-1 rounded-md backdrop-blur-md">
                     {selectedProject.title}
                   </span>
@@ -284,7 +253,7 @@ export const WorkSection: React.FC = () => {
                     rel="noopener noreferrer"
                     className="text-xs font-mono text-orange-700 bg-white/90 hover:bg-white px-2.5 py-1 rounded-md backdrop-blur-md font-bold underline flex items-center gap-1 shadow-xs"
                   >
-                    <span>mysketchbook-amber.vercel.app</span>
+                    <span>{new URL(selectedProject.liveUrl).hostname}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -350,4 +319,3 @@ export const WorkSection: React.FC = () => {
     </section>
   );
 };
-

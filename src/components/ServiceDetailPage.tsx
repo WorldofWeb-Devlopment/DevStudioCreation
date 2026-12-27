@@ -1,4 +1,4 @@
-import { VivekShowcase } from './VivekShowcase';
+import { websiteProjects } from '../data/websiteProjects';
 import { redesignGuide } from '../data/redesignGuide';
 import { serviceSeo } from '../data/serviceSeo';
 import React, { useEffect } from 'react';
@@ -36,6 +36,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
     updateDocumentSeo(serviceSeo(service));
   }, [service]);
 
+  const showBoth = ['website-development', 'portfolio-website-development'].includes(service.slug);
   const showWebsite = ['website-development', 'website-redesign', 'portfolio-website-development', 'business-website-development', 'landing-page-development'].includes(service.slug);
   const scrollToEnquiry = () => {
     trackCtaClick(`Enquire ${service.title}`, `service_page_${service.slug}`);
@@ -204,7 +205,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         </section>
 
         {/* Deliverables & Featured Live Portfolio Example */}
-        <section className={showWebsite ? 'mt-14 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch' : 'mt-14 md:mt-16'}>
+        <section className={showBoth ? 'mt-14 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:[&>div:first-child]:col-span-12' : showWebsite ? 'mt-14 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch' : 'mt-14 md:mt-16'}>
           <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-orange-600 uppercase font-mono mb-2">
@@ -234,58 +235,54 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
             </div>
           </div>
 
-          {showWebsite && (
-          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-bold tracking-[0.2em] text-emerald-700 uppercase font-mono mb-2">
-                LIVE PRODUCTION SHOWCASE
-              </p>
-              <h2 className="text-2xl font-extrabold text-[#111113] tracking-tight">
-                Featured Build: My Sketchbook
-              </h2>
-              <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                Explore our live artist portfolio and storytelling platform built with responsive paper textures, custom illustrations, and edge deployment.
-              </p>
-
-              <div className="mt-4 w-full h-44 rounded-2xl overflow-hidden bg-[#E4CAA6] border border-[#d8be9a] flex items-center justify-center p-2">
-                <picture className="h-full flex items-center justify-center">
-                  <source
-                    srcSet="/assets/projects/sketchbook-hero.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="/assets/projects/sketchbook-hero.png"
-                    alt="My Sketchbook – Custom Portfolio Website Development by DevStudioCreations"
-                    className="h-full w-auto object-contain"
-                    loading="lazy"
-                    decoding="async"
-                    width="640"
-                    height="640"
-                  />
-                </picture>
+          {showWebsite && websiteProjects
+            .filter(project => showBoth || project.id === 'my-sketchbook')
+            .map(project => (
+              <div key={project.id} className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#E7E1D8] flex flex-col justify-between">
+                <div>
+                  <p className="text-xs font-bold tracking-[0.2em] text-emerald-700 uppercase font-mono mb-2">
+                    LIVE PRODUCTION SHOWCASE
+                  </p>
+                  <h2 className="text-2xl font-extrabold text-[#111113] tracking-tight">
+                    Featured Build: {project.title}
+                  </h2>
+                  <p className="mt-2 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    {project.summary}
+                  </p>
+    
+                  <div className="mt-4 w-full h-44 rounded-2xl overflow-hidden bg-[#E4CAA6] border border-[#d8be9a] flex items-center justify-center p-2">
+                    <picture className="h-full flex items-center justify-center">
+                      <source
+                        srcSet={project.webp}
+                        type="image/webp"
+                      />
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="h-full w-auto object-contain"
+                        loading="lazy"
+                        decoding="async"
+                        width="640"
+                        height="640"
+                      />
+                    </picture>
+                  </div>
+                </div>
+    
+                <div className="mt-4 pt-4 border-t border-neutral-100 flex items-center justify-between gap-3">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex break-all items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 underline underline-offset-2"
+                  >
+                    <span>Visit Live Project ({new URL(project.liveUrl).hostname})</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="mt-4 pt-4 border-t border-neutral-100 flex items-center justify-between gap-3">
-              <a
-                href="https://mysketchbook-amber.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 underline underline-offset-2"
-              >
-                <span>Visit Live Project (mysketchbook-amber.vercel.app)</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-          )}
+            ))}
         </section>
-
-        {['website-development', 'portfolio-website-development'].includes(service.slug) && (
-          <div className="mt-8">
-            <VivekShowcase />
-          </div>
-        )}
 
         {service.slug === 'website-redesign' && (
           <article id="redesign-checklist" className="mt-12 rounded-3xl border border-orange-200 bg-orange-50 p-6 sm:p-9">
