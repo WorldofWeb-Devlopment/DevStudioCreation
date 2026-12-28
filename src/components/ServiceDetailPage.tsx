@@ -19,6 +19,7 @@ import {
 import { updateDocumentSeo } from '../utils/seo';
 import { trackCtaClick, trackSocialClick } from '../utils/analytics';
 import { ContactSection } from './ContactSection';
+import { TrimlyFeature } from './Trimly';
 import { VideoWork } from './VideoWork';
 import { GraphicWork } from './GraphicWork';
 
@@ -148,6 +149,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         {service.slug === 'graphic-design' && <GraphicWork />}
 
         {service.slug === 'logo-design' && <GraphicWork />}
+        {service.slug === 'custom-app-development' && (
+          <section aria-labelledby="featured-app" className="mt-12 md:mt-16">
+            <h2 id="featured-app" className="mb-5 text-2xl font-bold tracking-tight sm:text-3xl">
+              Featured project
+            </h2>
+            <TrimlyFeature />
+          </section>
+        )}
+
         {/* Key Benefits */}
         <section className="mt-14 md:mt-16">
           <p className="text-xs font-bold tracking-[0.22em] text-orange-600 uppercase font-mono mb-2">
