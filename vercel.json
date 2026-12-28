@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/(assets|projects)/(.*)",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

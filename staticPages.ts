@@ -1,5 +1,6 @@
 import { redesignGuide } from './src/data/redesignGuide.ts';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { trimly } from './src/data/trimly.ts';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin } from 'vite';
 import { PREFERRED_DOMAIN, SERVICE_LIST, type ServicePageData } from './src/data/seoData.ts';
@@ -37,6 +38,7 @@ function content(service?: ServicePageData) {
        in Dindigul, Tamil Nadu, for businesses across India.</p>`;
   return `<main style="max-width:46rem;margin:auto;padding:2rem;line-height:1.65">
     <a href="/">DevStudioCreations</a>${body}
+    <a href="${trimly.canonicalPath}">Trimly salon booking app case study</a>
     <nav id="services"><h2>Services</h2><ul>${links}</ul></nav>
     <p id="contact"><a href="https://wa.me/919360108256">Enquire on WhatsApp · +91 93601 08256</a></p>
   </main>`;
@@ -66,8 +68,13 @@ export function staticPages(): Plugin {
       save('index.html', render(template, content()));
       save('404.html', render(template.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex" />'),
         '<main><h1>Page not found</h1><a href="/">Return to DevStudioCreations</a></main>'));
-      for (const service of SERVICE_LIST) {
-        const seo = serviceSeo(service);
+      mkdirSync(join(dir, 'projects'), { recursive: true });
+      for (const service of [...SERVICE_LIST, null]) {
+        const seo = service ? serviceSeo(service) : {
+          ...trimly,
+          jsonLd: { '@context': 'https://schema.org', '@type': 'Article', headline: trimly.title,
+            description: trimly.description, url: PREFERRED_DOMAIN + trimly.canonicalPath },
+        };
         const url = PREFERRED_DOMAIN + seo.canonicalPath;
         const title = escapeHtml(seo.title);
         const description = escapeHtml(seo.description);
@@ -84,9 +91,12 @@ export function staticPages(): Plugin {
         const json = JSON.stringify(seo.jsonLd).replaceAll('<', '\\u003c');
         html = replace(html, /<\/head>/,
           `<script id="dynamic-route-jsonld" type="application/ld+json">${json}</script></head>`);
-        save(service.slug + '.html', render(html, content(service)));
+        const body = service ? content(service) : `<main><a href="/#trimly">DevStudioCreations</a>
+          <h1>Trimly salon booking app</h1><p>${escapeHtml(trimly.description)}</p>
+          <a href="${trimly.demo}">Live demo</a> <a href="${trimly.enquiry}">Get a free consultation</a></main>`;
+        save(seo.canonicalPath.slice(1) + '.html', render(html, body));
       }
-      const paths = ['/', ...SERVICE_LIST.map(s => '/' + s.slug)];
+      const paths = ['/', trimly.canonicalPath, ...SERVICE_LIST.map(s => '/' + s.slug)];
       save('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map(path => `  <url><loc>${PREFERRED_DOMAIN}${path}</loc></url>`).join('\n')}
