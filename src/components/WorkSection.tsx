@@ -3,6 +3,7 @@ import { websiteProjects, type WebsiteProject } from '../data/websiteProjects';
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Eye, X, ArrowUpRight, CheckCircle2, Globe } from 'lucide-react';
 import { trackProjectView } from '../utils/analytics';
+import { TrimlyFeature } from './Trimly';
 import { VideoWork } from './VideoWork';
 import { GraphicWork } from './GraphicWork';
 
@@ -45,7 +46,7 @@ export const WorkSection: React.FC = () => {
             Work We've Brought To Life
           </h2>
           <p className="mt-3 text-xs sm:text-sm md:text-base text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-            Explore our websites, video edits, and graphic designs, brought to life with creativity and care.
+            Explore our websites, web apps, video edits, and graphic designs, brought to life with creativity and care.
           </p>
         </div>
 
@@ -197,6 +198,7 @@ export const WorkSection: React.FC = () => {
             </div>
           ))}
         </div>
+        <div className="mx-auto mt-6 max-w-xl min-[900px]:max-w-none"><TrimlyFeature /></div>
         <VideoWork />
         <GraphicWork />
       </div>

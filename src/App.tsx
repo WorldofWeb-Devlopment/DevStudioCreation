@@ -10,6 +10,12 @@ import { initGA4, trackPageView } from './utils/analytics';
 import { updateDocumentSeo } from './utils/seo';
 import { SERVICE_PAGES } from './data/seoData';
 
+import { trimly } from './data/trimly';
+
+const TrimlyStudy = React.lazy(() =>
+  import('./components/Trimly').then(m => ({ default: m.TrimlyStudy }))
+);
+
 // Code-split below-the-fold and secondary route components to minimize initial bundle size
 const HeroSection = React.lazy(() =>
   import('./components/HeroSection').then(m => ({ default: m.HeroSection }))
@@ -94,6 +100,11 @@ export default function App() {
   useEffect(() => {
     if (currentPath === '/') {
       updateDocumentSeo(HOMEPAGE_SEO);
+    }
+    if (currentPath === trimly.canonicalPath) {
+      updateDocumentSeo(trimly);
+      trackPageView(currentPath, trimly.title);
+      return;
     }
     const page = SERVICE_PAGES[currentPath.slice(1)];
     if (currentPath === '/' || page) {
@@ -216,7 +227,7 @@ export default function App() {
           <Suspense
             fallback={<div className="min-h-screen pt-28" aria-hidden="true" />}
           >
-            {matchedService ? (
+            {currentPath === trimly.canonicalPath ? <TrimlyStudy /> : matchedService ? (
               <ServiceDetailPage
                 service={matchedService}
                 onNavigate={handleNavigate}
