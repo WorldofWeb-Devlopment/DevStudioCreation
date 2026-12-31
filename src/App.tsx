@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useCallback, useEffect, Suspense } from 'react';
+import { WhatsAppChat } from './components/WhatsAppChat';
 import { Navbar } from './components/Navbar';
 import { MarqueeBanner } from './components/MarqueeBanner';
 import { initGA4, trackPageView } from './utils/analytics';
@@ -238,6 +239,7 @@ export default function App() {
           </Suspense>
         )}
       </main>
+      {(currentPath !== '/' || currentPhase >= 3) && <WhatsAppChat key={currentPath} />}
     </div>
   );
 }
