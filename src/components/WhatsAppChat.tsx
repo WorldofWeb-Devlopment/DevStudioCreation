@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import {
+  Camera, Heart, IceCreamCone, Music, Pizza, Rocket, Send, Smile, Sparkles,
+  Star, Sun, X,
+} from 'lucide-react';
 import { trackSocialClick } from '../utils/analytics';
 
 export const whatsappUrl = 'https://wa.me/919360108256?text=Hi%20DevStudioCreations%2C%20I%20would%20like%20a%20project%20quote.';
@@ -10,8 +13,38 @@ export const WhatsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) 
   </svg>
 );
 
+function ChatWallpaper() {
+  return (
+    <svg aria-hidden="true" className="absolute inset-0 size-full text-[#827668]/25">
+      <defs>
+        <pattern id="chat-doodles" width="176" height="124" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+          <g fill="none" stroke="currentColor">
+            <path d="M5 11h6m-3-3v6m62 16h6m-3-3v6m25 66h7m-3-4v8M15 82h8m-4-4v8" />
+            <circle cx="38" cy="43" r="4" /><circle cx="128" cy="66" r="3" />
+            <circle cx="90" cy="8" r="3" /><circle cx="158" cy="22" r="5" />
+            <circle cx="65" cy="111" r="4" /><circle cx="7" cy="107" r="3" />
+          </g>
+          <Camera x="22" y="6" size={30} strokeWidth={0.9} />
+          <Heart x="56" y="7" size={16} strokeWidth={1.5} />
+          <Rocket x="101" y="5" size={36} strokeWidth={0.8} />
+          <Smile x="3" y="38" size={25} strokeWidth={1} />
+          <Pizza x="47" y="40" size={32} strokeWidth={0.9} />
+          <Music x="87" y="48" size={21} strokeWidth={1.2} />
+          <Sun x="137" y="34" size={34} strokeWidth={0.8} />
+          <Send x="26" y="86" size={27} strokeWidth={1} />
+          <Star x="76" y="77" size={18} strokeWidth={1.3} />
+          <IceCreamCone x="112" y="75" size={36} strokeWidth={0.8} />
+          <Sparkles x="151" y="94" size={18} strokeWidth={1.3} />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#chat-doodles)" />
+    </svg>
+  );
+}
+
 export function WhatsAppChat() {
   const [open, setOpen] = useState(false);
+  const [time, setTime] = useState('');
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -44,38 +77,53 @@ export function WhatsAppChat() {
         aria-label={open ? 'Hide WhatsApp chat' : 'Show WhatsApp chat'}
         aria-expanded={open}
         aria-controls="whatsapp-panel"
-        onClick={() => setOpen(!open)}
-        className="grid size-14 cursor-pointer place-items-center rounded-full bg-white text-[#128C48] shadow-lg ring-1 ring-black/5 motion-safe:transition-transform hover:scale-105"
+        onClick={() => {
+          if (!open) setTime(new Date().toTimeString().slice(0, 5));
+          setOpen(!open);
+        }}
+        className="relative grid size-[60px] cursor-pointer place-items-center rounded-full bg-white text-[#31d451] shadow-lg ring-1 ring-black/5 motion-safe:transition-transform hover:scale-105"
       >
         <WhatsAppIcon className="size-8" />
+        {!time && <span aria-hidden="true" className="absolute top-1 right-1 size-2.5 rounded-full bg-red-600" />}
       </button>
       <section
         id="whatsapp-panel"
         aria-label="Chat with DevStudioCreations"
         inert={!open}
-        className={`absolute bottom-full left-0 mb-3 max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] w-[min(22rem,calc(100vw-2rem))] origin-bottom-left overflow-y-auto rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 motion-safe:transition motion-safe:duration-200 ${open ? 'opacity-100' : 'pointer-events-none translate-y-2 scale-95 opacity-0'}`}
+        className={`absolute bottom-full left-0 mb-5 max-h-[calc(100dvh-7rem-env(safe-area-inset-bottom))] w-[min(360px,calc(100vw-2rem))] origin-bottom-left overflow-y-auto rounded-[10px] bg-white shadow-2xl ring-1 ring-black/10 motion-safe:transition motion-safe:duration-200 ${open ? 'opacity-100' : 'pointer-events-none translate-y-2 scale-95 opacity-0'}`}
       >
-        <div className="flex items-center gap-3 bg-[#075e54] py-4 pr-1 pl-4 text-white">
-          <img src="/assets/brand-logo.png" alt="" width="50" height="36" className="w-12 rounded-lg" />
-          <div className="flex-1">
-            <strong className="text-sm sm:text-base">DevStudioCreations</strong>
-            <p className="text-xs text-white/90">Chat with us on WhatsApp</p>
+        <div className="relative flex min-h-[100px] items-center gap-4 bg-[#095e54] px-5 text-white">
+          <div className="relative shrink-0">
+            <img src="/assets/brand-logo.png" alt="" width="52" height="52"
+              className="size-[52px] rounded-full bg-[#212121] object-contain p-1.5" />
+            <span aria-hidden="true" className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-[#095e54] bg-[#57dc07]" />
           </div>
-          <button type="button" aria-label="Close chat" onClick={close} className="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-white/10">
-            <X size={20} />
+          <div className="min-w-0 break-words">
+            <strong className="text-base font-extrabold">DevStudioCreations</strong>
+            <p className="mt-0.5 text-[13px] font-bold">Typically replies within a day</p>
+          </div>
+          <button type="button" aria-label="Close chat" onClick={close}
+            className="absolute top-0 right-0 grid size-10 cursor-pointer place-items-center text-white/50 hover:text-white">
+            <X size={15} strokeWidth={3} />
           </button>
         </div>
-        <div className="bg-[#efeae2] p-5">
-          <div className="w-fit rounded-xl rounded-tl-none bg-white px-4 py-3 text-sm leading-6 shadow-sm">
-            <p className="font-semibold">Let's bring your ideas to life! 🚀</p>
-            <p>Get in touch with our team.</p>
+        <div className="relative overflow-hidden bg-[#e8dfd6] pt-6 pr-5 pb-5 pl-8">
+          <ChatWallpaper />
+          <div className="relative w-fit rounded-lg rounded-tl-none bg-white px-3.5 pt-2 pb-0.5 text-[14px] leading-5 font-bold text-[#141414] shadow-sm">
+            <svg aria-hidden="true" className="absolute top-0 -left-3 text-white" width="13" height="15">
+              <path fill="currentColor" d="M13 0H2Q-1 0 1 3L13 15Z" />
+            </svg>
+            <p className="mb-0.5 text-[#888]">DevStudioCreations</p>
+            <p>Let's bring your ideas to life! 🚀</p>
+            <p className="mt-4">Get in touch with our team.</p>
+            <time className="mt-1 -mr-2 block text-right text-xs leading-4 font-semibold text-[#858585]">{time}</time>
           </div>
         </div>
-        <div className="p-4">
+        <div className="p-5">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
             onClick={() => trackSocialClick('whatsapp')}
-            className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#118143] text-sm font-bold text-white hover:bg-[#096534]">
-            <WhatsAppIcon className="size-5" /> Start Chat
+            className="flex h-9 items-center justify-center gap-2 rounded-full bg-[#4dcc5b] text-[14px] font-extrabold text-white hover:bg-[#229a42]">
+            <WhatsAppIcon className="size-4" /> Start Chat
           </a>
         </div>
       </section>
