@@ -95,7 +95,7 @@ export function WhatsAppChat() {
         <div className="relative flex min-h-[100px] items-center gap-4 bg-[#095e54] px-5 text-white">
           <div className="relative shrink-0">
             <img src="/assets/brand-logo.png" alt="" width="52" height="52"
-              className="size-[52px] rounded-full bg-[#212121] object-contain p-1.5" />
+              className="size-[52px] rounded-full bg-[#f7941d] object-contain" />
             <span aria-hidden="true" className="absolute right-0 bottom-0 size-3 rounded-full border-2 border-[#095e54] bg-[#57dc07]" />
           </div>
           <div className="min-w-0 break-words">
